@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dutch Mountain Trail — Jouw Persoonlijke Plan (Voorjaar 2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F5F0',
+            forest: '#2D5A43',
+            forestDark: '#1F4030',
+            sage: '#4A7C59',
+            sageLight: '#E8F0EB',
+            terracotta: '#C87D4B',
+            terracottaLight: '#FAF0E8',
+            sand: '#E6E0D4',
+            ink: '#232B26',
+            muted: '#5C6660'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F5F0;
+      color: #232B26;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Vloeiende tab-overgang */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom checkbox styling */
+    .custom-check:checked + label .check-box {
+      background-color: #2D5A43;
+      border-color: #2D5A43;
+    }
+    .custom-check:checked + label .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .custom-check:checked + label .check-text {
+      text-decoration: line-through;
+      color: #8A948E;
+    }
+
+    /* Verberg scrollbar op horizontale nav */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Print / PDF weergave */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .tab-panel {
+        display: block !important;
+        page-break-after: always;
+        margin-bottom: 2rem;
+      }
+      .tab-panel:last-of-type {
+        page-break-after: auto;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      .stage-details {
+        display: block !important;
+      }
+      header, main {
+        max-width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen pb-24 md:pb-12">
+
+  <!-- Topbar / Navigatie -->
+  <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Merk / Titel -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-forest flex items-center justify-center text-white shrink-0 shadow-sm">
+            <!-- Berg icoon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 19l6.5-11 4.5 7 3-4.5L21 19H3z"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <p class="font-serif font-bold text-forest text-sm sm:text-base leading-tight truncate">Dutch Mountain Trail</p>
+            <p class="text-xs text-muted truncate">Jouw Persoonlijke Plan · Voorjaar 2027</p>
+          </div>
+        </div>
+
+        <!-- Desktop Tabs -->
+        <nav class="hidden md:flex items-center gap-1 bg-white/80 p-1 rounded-xl border border-sand" aria-label="Hoofdnavigatie">
+          <button onclick="switchTab('overzicht')" data-tab="overzicht" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all">Overzicht</button>
+          <button onclick="switchTab('route')" data-tab="route" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all">7-Daagse Route</button>
+          <button onclick="switchTab('opbouw')" data-tab="opbouw" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all">16-Weken Opbouw</button>
+          <button onclick="switchTab('herstel')" data-tab="herstel" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all">Herstel &amp; Pacing</button>
+          <button onclick="switchTab('paklijst')" data-tab="paklijst" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all">Hond &amp; Paklijst</button>
+        </nav>
+
+        <!-- Print knop -->
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-sand text-forest hover:bg-sageLight text-xs sm:text-sm font-medium transition-colors shadow-sm shrink-0" title="Print of sla op als PDF">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span class="hidden sm:inline">Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hoofdinhoud -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- ========================================== -->
+    <!-- SECTIE 1: OVERZICHT                        -->
+    <!-- ========================================== -->
+    <section id="tab-overzicht" class="tab-panel active space-y-6">
+      
+      <!-- Hero Card -->
+      <div class="relative overflow-hidden rounded-3xl bg-forest text-white p-6 sm:p-10 shadow-md">
+        <!-- Subtiele decoratieve topografische lijnen (inline SVG) -->
+        <svg class="absolute right-0 top-0 h-full w-1/2 opacity-10 pointer-events-none" viewBox="0 0 400 400" fill="none">
+          <path d="M50 350 C 120 280, 180 320, 260 220 C 320 145, 360 180, 420 90" stroke="white" stroke-width="2"/>
+          <path d="M20 390 C 110 310, 190 360, 290 250 C 350 180, 380 210, 440 130" stroke="white" stroke-width="2"/>
+          <path d="M90 310 C 160 230, 210 260, 290 160 C 340 100, 370 120, 410 40" stroke="white" stroke-width="2"/>
+        </svg>
+
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-cream text-xs font-medium tracking-wide uppercase mb-4">
+            <svg class="w-3.5 h-3.5 text-terracotta" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            Persoonlijk Draaiboek · Voorjaar 2027
+          </span>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-3">
+            Dutch Mountain Trail
+          </h1>
+          <p class="text-white/90 text-base sm:text-lg leading-relaxed mb-6">
+            101 kilometer dwars door het Zuid-Limburgse en Belgische heuvelland — op jouw tempo, met je trouwe Border Collie aan je zijde en slim opgebouwd rondom jouw herstel.
+          </p>
+
+          <!-- Kerncijfers Badges -->
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium">
+              <strong>101 km</strong> totaal
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium">
+              <strong>~1.550 hm</strong> stijgen
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium">
+              <strong>6 wandeldagen</strong> + 1 rustdag
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 backdrop-blur-sm text-xs sm:text-sm font-medium">
+              Eygelshoven &rarr; Maastricht
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-terracotta/90 text-white text-xs sm:text-sm font-medium">
+              Hybride vanuit Puth
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voortgangsstatus (dynamisch uit localStorage) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div onclick="switchTab('opbouw')" class="cursor-pointer bg-white rounded-2xl p-5 border border-sand shadow-sm hover:border-sage transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">16-Weken Opbouw</span>
+            <span id="stat-training-pct" class="text-sm font-bold text-forest">0%</span>
+          </div>
+          <p id="stat-training-text" class="text-xl font-bold text-ink mb-2">0 / 48 sessies</p>
+          <div class="w-full h-2 bg-cream rounded-full overflow-hidden">
+            <div id="stat-training-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div onclick="switchTab('route')" class="cursor-pointer bg-white rounded-2xl p-5 border border-sand shadow-sm hover:border-sage transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">7-Daagse Route</span>
+            <span id="stat-route-pct" class="text-sm font-bold text-sage">0%</span>
+          </div>
+          <p id="stat-route-text" class="text-xl font-bold text-ink mb-2">0 / 7 dagen</p>
+          <div class="w-full h-2 bg-cream rounded-full overflow-hidden">
+            <div id="stat-route-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div onclick="switchTab('paklijst')" class="cursor-pointer bg-white rounded-2xl p-5 border border-sand shadow-sm hover:border-sage transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-muted">Paklijst Klaar</span>
+            <span id="stat-pack-pct" class="text-sm font-bold text-terracotta">0%</span>
+          </div>
+          <p id="stat-pack-text" class="text-xl font-bold text-ink mb-2">0 / 0 items</p>
+          <div class="w-full h-2 bg-cream rounded-full overflow-hidden">
+            <div id="stat-pack-bar" class="h-full bg-terracotta rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warme Inleiding -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sand shadow-sm">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest mb-3">Waarom dit plan bij jou past</h2>
+        <p class="text-ink/85 leading-relaxed mb-4">
+          Je hoeft niet te leren wandelen — je hebt de bergervaring, de techniek, de juiste spullen én een fitte Border Collie van 2,5 jaar die staat te trappelen. Juist daarom vraagt dit voorjaar om een andere vaardigheid: <strong>niet harder lopen, maar slimmer doseren</strong>.
+        </p>
+        <p class="text-ink/85 leading-relaxed">
+          Bij herstel van Long Covid zit de uitdaging niet in één mooie wandeldag, maar in de stapeling van meerdere dagen achter elkaar. Door de 101 kilometer op te rekken naar 6 behapbare etappes en slim gebruik te maken van je thuisbasis in Puth, haal je de druk eraf en blijft er ruimte over voor waar het echt om draait: genieten van elke top en gezond in Maastricht aankomen.
+        </p>
+      </div>
+
+      <!-- Hybride Punt-naar-Punt Strategie -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sand shadow-sm">
+        <div class="flex items-center gap-2.5 mb-5">
+          <div class="w-8 h-8 rounded-lg bg-sageLight text-forest flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+          </div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest">De Hybride Punt-naar-Punt Strategie</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Blok 1 -->
+          <div class="rounded-2xl bg-cream/80 p-5 border border-sand relative">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-forest text-white text-xs font-semibold mb-3">Blok 1 · Dag 1 t/m 3</span>
+            <h3 class="font-bold text-ink text-base mb-1.5">Slapen in eigen bed (Puth)</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Van Eygelshoven tot Gulpen liggen alle etappepunten op 15–30 min rijden van Puth. Je loopt licht met alleen een dagrugzak, slaapt optimaal en houdt 100% flexibiliteit.
+            </p>
+          </div>
+
+          <!-- Midden -->
+          <div class="rounded-2xl bg-terracottaLight/70 p-5 border border-terracotta/25 relative">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-terracotta text-white text-xs font-semibold mb-3">Midden · Dag 4</span>
+            <h3 class="font-bold text-ink text-base mb-1.5">Vaste Rustdag Thuis</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Niet onderhandelbaar, ook als je je top voelt. 36 uur écht herstel voor jouw lijf én voor je Border Collie. Voel je toch vermoeidheid? Dan plak je er kosteloos een dag aan vast.
+            </p>
+          </div>
+
+          <!-- Blok 2 -->
+          <div class="rounded-2xl bg-sageLight/70 p-5 border border-sage/25 relative">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-sage text-white text-xs font-semibold mb-3">Blok 2 · Dag 5 t/m 7</span>
+            <h3 class="font-bold text-ink text-base mb-1.5">Het Echte Tocht-gevoel</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Dwars door het Heuvelland en de Voerstreek naar Maastricht. Inclusief <strong>1 nacht in de tent</strong> en <strong>1 nacht in een hondvriendelijke B&amp;B</strong> voor het ultieme buitenlandgevoel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 2: DE 7-DAAGSE ROUTE                -->
+    <!-- ========================================== -->
+    <section id="tab-route" class="tab-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">De 7-Daagse Route</h2>
+          <p class="text-muted text-sm sm:text-base mt-1">101 km opgedeeld in 6 behapbare etappes van 15–19 km plus één vaste rustdag. Klik op een dag voor details.</p>
+        </div>
+        <span id="route-badge" class="inline-flex items-center self-start sm:self-auto px-3 py-1.5 rounded-xl bg-sageLight text-forest text-xs font-semibold">0 van 7 voltooid</span>
+      </div>
+
+      <div id="route-list" class="space-y-3.5">
+        <!-- Wordt dynamisch opgebouwd door JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 3: 16-WEKEN OPBOUW                  -->
+    <!-- ========================================== -->
+    <section id="tab-opbouw" class="tab-panel space-y-6">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">16-Weken Opbouwplan</h2>
+        <p class="text-muted text-sm sm:text-base mt-1">Januari t/m april 2027 · Maximaal +10% per week en elke 4e week een herstelweek (-30%).</p>
+      </div>
+
+      <!-- Totale voortgangsbalk -->
+      <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-sm font-semibold text-ink">Jouw trainingsvoortgang</span>
+          <span id="training-progress-label" class="text-sm font-bold text-forest">0 / 48 sessies (0%)</span>
+        </div>
+        <div class="w-full h-3 bg-cream rounded-full overflow-hidden">
+          <div id="training-progress-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Fase Filters -->
+      <div class="flex flex-wrap gap-2 no-print" id="phase-filters">
+        <button onclick="filterPhase('all')" data-phase="all" class="phase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all">Alle fasen</button>
+        <button onclick="filterPhase(1)" data-phase="1" class="phase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all">Fase 1 · Jan</button>
+        <button onclick="filterPhase(2)" data-phase="2" class="phase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all">Fase 2 · Feb</button>
+        <button onclick="filterPhase(3)" data-phase="3" class="phase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all">Fase 3 · Mrt</button>
+        <button onclick="filterPhase(4)" data-phase="4" class="phase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all">Fase 4 · Apr</button>
+      </div>
+
+      <!-- Trainingsweken lijst -->
+      <div id="training-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Wordt dynamisch opgebouwd door JS -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 4: HERSTEL & PACING                 -->
+    <!-- ========================================== -->
+    <section id="tab-herstel" class="tab-panel space-y-6">
+      <div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Herstel &amp; Pacing Kompas</h2>
+        <p class="text-muted text-sm sm:text-base mt-1">Eerlijk checken vóór je vertrekt en slim doseren onderweg.</p>
+      </div>
+
+      <!-- Interactieve Ochtendcheck -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand shadow-sm">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-5">
+          <div>
+            <h3 class="font-serif text-xl font-bold text-forest">Interactieve Ochtendcheck</h3>
+            <p class="text-sm text-muted">Vul deze 4 punten in voor je ontbijt om te bepalen wat vandaag slim is.</p>
+          </div>
+          <button onclick="resetMorningCheck()" class="text-xs font-medium text-muted hover:text-forest underline no-print">Opnieuw invullen</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <!-- Vraag 1: Rusthartslag -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-ink">1. Rusthartslag op sporthorloge</label>
+            <div class="grid grid-cols-3 gap-2" data-check-group="hr">
+              <button type="button" onclick="setCheck('hr', 0)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="0">Normaal</button>
+              <button type="button" onclick="setCheck('hr', 1)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="1">+3 tot +5</button>
+              <button type="button" onclick="setCheck('hr', 2)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="2">+6 of meer</button>
+            </div>
+          </div>
+
+          <!-- Vraag 2: Slaapkwaliteit -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-ink">2. Slaapkwaliteit</label>
+            <div class="grid grid-cols-3 gap-2" data-check-group="sleep">
+              <button type="button" onclick="setCheck('sleep', 0)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="0">Goed</button>
+              <button type="button" onclick="setCheck('sleep', 1)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="1">Matig</button>
+              <button type="button" onclick="setCheck('sleep', 2)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="2">Slecht</button>
+            </div>
+          </div>
+
+          <!-- Vraag 3: Benen & energie -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-ink">3. Gevoel in benen &amp; energie</label>
+            <div class="grid grid-cols-3 gap-2" data-check-group="energy">
+              <button type="button" onclick="setCheck('energy', 0)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="0">Fris</button>
+              <button type="button" onclick="setCheck('energy', 1)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="1">Wat zwaar</button>
+              <button type="button" onclick="setCheck('energy', 2)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="2">Loom / leeg</button>
+            </div>
+          </div>
+
+          <!-- Vraag 4: Prikkels / hoofdpijn -->
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-ink">4. Prikkels / hoofdpijn</label>
+            <div class="grid grid-cols-3 gap-2" data-check-group="symptoms">
+              <button type="button" onclick="setCheck('symptoms', 0)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="0">Geen last</button>
+              <button type="button" onclick="setCheck('symptoms', 1)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="1">Licht</button>
+              <button type="button" onclick="setCheck('symptoms', 2)" class="check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-medium transition-all" data-val="2">Duidelijk</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stoplicht Resultaatkaart -->
+        <div id="stoplicht-result" class="rounded-2xl p-5 border-2 transition-all">
+          <!-- Dynamisch gevuld door JS -->
+        </div>
+      </div>
+
+      <!-- 4 Gouden Pacing-regels -->
+      <div>
+        <h3 class="font-serif text-xl font-bold text-forest mb-4">De 4 Gouden Pacing-regels</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-xl bg-forest text-white flex items-center justify-center font-bold text-sm shrink-0">1</span>
+              <h4 class="font-bold text-ink">Ervaring temmen</h4>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Laat je bergwandel-ego thuis. Je hoofd weet hoe je op wilskracht doorgaat, maar je lichaam vraagt om bewust onder je kunnen te lopen.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-xl bg-forest text-white flex items-center justify-center font-bold text-sm shrink-0">2</span>
+              <h4 class="font-bold text-ink">Bergop op de rem</h4>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Schakel op steile stukken direct naar kleine pasjes met je wandelstokken. Stop gerust 60 seconden halverwege een klim om je hartslag te laten zakken.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-xl bg-forest text-white flex items-center justify-center font-bold text-sm shrink-0">3</span>
+              <h4 class="font-bold text-ink">Meelopers briefen</h4>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Spreek vooraf helder af: <strong>jij bepaalt het tempo, altijd</strong>. Gezellig kletsend net iets te hard doorstappen is de snelste manier om ongemerkt je grens over te gaan.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-8 h-8 rounded-xl bg-forest text-white flex items-center justify-center font-bold text-sm shrink-0">4</span>
+              <h4 class="font-bold text-ink">Voeding vooruit plannen</h4>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Eet elke 60 tot 90 minuten iets kleins, ook zonder honger. Vul direct na aankomst eiwitten en koolhydraten aan om je herstel voor de volgende dag te versnellen.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTIE 5: HOND & PAKLIJST                  -->
+    <!-- ========================================== -->
+    <section id="tab-paklijst" class="tab-panel space-y-8">
+      
+      <!-- Border Collie Special -->
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-terracottaLight text-terracotta flex items-center justify-center">
+            <!-- Pootafdruk icoon -->
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 13.5c-2.5 0-4.5 2-4.5 4.2 0 1.4 1.1 2.3 2.5 2.3.8 0 1.4-.3 2-.3s1.2.3 2 .3c1.4 0 2.5-.9 2.5-2.3 0-2.2-2-4.2-4.5-4.2zM6.5 11.5c1.1 0 2-1.1 2-2.5S7.6 6.5 6.5 6.5s-2 1.1-2 2.5 0.9 2.5 2 2.5zm11 0c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5zM9.8 8.5c1.1 0 2-1.1 2-2.5S10.9 3.5 9.8 3.5s-2 1.1-2 2.5.9 2.5 2 2.5zm4.4 0c1.1 0 2-1.1 2-2.5s-.9-2.5-2-2.5-2 1.1-2 2.5.9 2.5 2 2.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Border Collie Special (2,5 jaar)</h2>
+            <p class="text-sm text-muted">Fysiek kan hij het makkelijk aan — hier let je op voor een ontspannen tocht samen.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <h3 class="font-bold text-forest text-sm mb-1.5">Grensoverschrijdend (NL / DE / BE)</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Omdat de DMT door Duitsland en België gaat, zijn een <strong>EU-dierenpaspoort</strong> en geldige <strong>rabiësvaccinatie</strong> (&gt;21 dagen oud) verplicht.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <h3 class="font-bold text-forest text-sm mb-1.5">Vee &amp; drijfinstinct</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              In het voorjaar staan er schapen met lammeren en koeien met kalveren in de weides. Houd hem kort aangelijnd en loop ruim om kuddes heen.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <h3 class="font-bold text-forest text-sm mb-1.5">Lijn + wandelstokken</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Tijdens het broedseizoen geldt vrijwel overal aanlijnplicht. Een <strong>handsfree heupgordel</strong> houdt je handen vrij voor stokken — test dit vooraf bij steil dalen.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm print-break-avoid">
+            <h3 class="font-bold text-forest text-sm mb-1.5">Mentale rust na de etappe</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Border Collies gaan door op adrenaline. Neem zijn eigen vertrouwde kleedje mee voor in de tent of B&amp;B zodat hij direct schakelt naar ruststand.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm sm:col-span-2 lg:col-span-2 print-break-avoid">
+            <h3 class="font-bold text-forest text-sm mb-1.5">Water, teken &amp; voetzolen</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">
+              Op de plateaus is weinig schoon drinkwater, dus neem extra water mee. Neem een tekentang en microvezelhanddoek mee voor Limburgse lössmodder en check elke avond even zijn voetzolen op kleine sneetjes door grind.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactieve Paklijst -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Interactieve Paklijst</h2>
+            <p class="text-sm text-muted">Vink af wat klaarligt en voeg gerust je eigen spullen toe.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="pack-counter" class="px-3 py-1.5 rounded-xl bg-sageLight text-forest text-xs font-semibold">0 / 0 ingepakt</span>
+            <button onclick="openResetModal()" class="text-xs font-medium text-muted hover:text-terracotta underline no-print">Vinkjes resetten</button>
+          </div>
+        </div>
+
+        <div id="packing-categories" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Dynamisch opgebouwd door JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobiele Bottom Navigatie -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-sand px-2 py-1.5 no-print" aria-label="Mobiele navigatie">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+      <button onclick="switchTab('overzicht')" data-tab="overzicht" class="mob-nav-btn flex flex-col items-center py-1.5 px-1 rounded-xl text-[11px] font-medium transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Overzicht
+      </button>
+      <button onclick="switchTab('route')" data-tab="route" class="mob-nav-btn flex flex-col items-center py-1.5 px-1 rounded-xl text-[11px] font-medium transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+        Route
+      </button>
+      <button onclick="switchTab('opbouw')" data-tab="opbouw" class="mob-nav-btn flex flex-col items-center py-1.5 px-1 rounded-xl text-[11px] font-medium transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Opbouw
+      </button>
+      <button onclick="switchTab('herstel')" data-tab="herstel" class="mob-nav-btn flex flex-col items-center py-1.5 px-1 rounded-xl text-[11px] font-medium transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        Herstel
+      </button>
+      <button onclick="switchTab('paklijst')" data-tab="paklijst" class="mob-nav-btn flex flex-col items-center py-1.5 px-1 rounded-xl text-[11px] font-medium transition-colors">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Paklijst
+      </button>
+    </div>
+  </nav>
+
+  <!-- Custom Reset Modal (geen browser confirm) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-sand">
+      <h3 class="font-serif text-lg font-bold text-forest mb-2">Paklijst vinkjes resetten?</h3>
+      <p class="text-sm text-muted mb-5">Alle vinkjes op je paklijst worden gewist. Zelf toegevoegde items blijven gewoon staan.</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-muted hover:bg-cream">Annuleren</button>
+        <button onclick="confirmResetPacking()" class="px-4 py-2 rounded-xl text-sm font-medium bg-terracotta text-white hover:opacity-90">Ja, resetten</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // DATA DEFINITIES
+    // ==========================================
+
+    const STAGES = [
+      {
+        id: 'dag1',
+        day: 'Dag 1',
+        title: 'Eygelshoven – Bocholtz',
+        distance: 'ca. 16–17 km',
+        time: '~4,5 uur',
+        overnight: 'Thuis in Puth',
+        type: 'home',
+        summary: 'Direct over de Wilhelminaberg, daarna rustig inkomen.',
+        details: 'Een mooie openingsdag om het ritme te pakken. De Wilhelminaberg zit meteen aan het begin — schakel daar direct terug naar kleine pasjes met je stokken zodat je hartslag rustig blijft. Na de top wordt het landschap weidser richting Bocholtz. Ophalen naar Puth en lekker bijkomen in eigen bed.'
+      },
+      {
+        id: 'dag2',
+        day: 'Dag 2',
+        title: 'Bocholtz – Vaals',
+        distance: 'ca. 16–17 km',
+        time: '~4,5 uur',
+        overnight: 'Thuis in Puth',
+        type: 'home',
+        summary: 'Grensgebied Duitsland en de Schneeberg richting Vaals.',
+        details: 'Vandaag steek je de Duitse grens over (denk aan het EU-dierenpaspoort!). Via glooiende paden en de Schneeberg wandel je richting Vaals. Houd een rustig Zone 2 tempo aan en eet elke 60–90 minuten iets kleins. Aan het eind van de middag weer terug naar Puth.'
+      },
+      {
+        id: 'dag3',
+        day: 'Dag 3',
+        title: 'Vaals – Gulpen',
+        distance: 'ca. 18–19 km',
+        time: '~5–5,5 uur',
+        overnight: 'Thuis in Puth',
+        type: 'home',
+        summary: 'Pittige etappe over de Eyserberg en Gulperberg.',
+        details: 'Een prachtige maar stevige etappe met flink wat hoogtemeters. Tip: dit is een ideale dag om iemand mee te laten lopen voor extra gezelligheid (jij bepaalt het tempo!). Na vandaag heb je de eerste helft erop zitten en wacht je verdiende rustdag.'
+      },
+      {
+        id: 'dag4',
+        day: 'Dag 4',
+        title: 'Vaste Rustdag Thuis',
+        distance: '0 km (herstel)',
+        time: 'Volledige rust',
+        overnight: 'Thuis in Puth',
+        type: 'rest',
+        summary: 'Volledig herstel voor jou en de Border Collie.',
+        details: 'Niet onderhandelbaar, ook als je je geweldig voelt! Benen omhoog, goed eten, hooguit een kort ontspannen rondje met de hond. Merk je toch dat je lijf nog niet helemaal hersteld is? Plak er zonder schuldgevoel een tweede rustdag aan vast voordat je aan Blok 2 begint.'
+      },
+      {
+        id: 'dag5',
+        day: 'Dag 5',
+        title: 'Gulpen – Epen / Slenaken / Teuven',
+        distance: 'ca. 15–16 km',
+        time: '~4,5 uur',
+        overnight: '1 nacht in de tent',
+        type: 'tent',
+        summary: 'Bosrijk, heuvelachtig en bewust korter — op naar de tentnacht!',
+        details: 'Start van het echte tocht-blok. Omdat het terrein bosrijk en heuvelachtig is, houden we de afstand bewust korter. Overnacht op een rustige natuur- of boerencamping of via Welcome to My Garden. Tip: laat de kampeerspullen eventueel op de camping afgeven via vervoer, of draag ze zelf als korte test.'
+      },
+      {
+        id: 'dag6',
+        day: 'Dag 6',
+        title: 'Teuven – Mheer / Eijsden',
+        distance: 'ca. 16–17 km',
+        time: '~5 uur',
+        overnight: 'Hondvriendelijke B&B / hotel',
+        type: 'bnb',
+        summary: 'Dwars door de Voerstreek met korte, venijnige klimmen (Hakkenberg & Kattenroth).',
+        details: 'Het buitenlandgevoel op z’n best. De Voerstreek heeft korte, steile kuitenbijters en weilanden met vee (Border Collie kort aanlijnen!). Na een nacht in de tent is een goed bed en een warme douche in een hondvriendelijke B&B of hotel een heerlijke beloning.'
+      },
+      {
+        id: 'dag7',
+        day: 'Dag 7',
+        title: 'Mheer / Eijsden – Maastricht',
+        distance: 'ca. 17–19 km',
+        time: '~5 uur',
+        overnight: 'Finish & terug naar Puth!',
+        type: 'finish',
+        summary: 'Langs de Maas en als bekroning over de Sint-Pietersberg (D’n Observant) naar de finish!',
+        details: 'De grote finale! Via Eijsden steek je de Maas over en beklim je als laatste top D’n Observant op de Sint-Pietersberg, voordat je trots Maastricht binnenwandelt. Tijd voor een welverdiend drankje en een lift terug naar Puth.',
+        warning: 'Check vooraf de vaartijden van het voetveer Eijsden–Ternaaien: bij hoog water of op doordeweekse dagen in het voorjaar vaart dit pontje soms niet.'
+      }
+    ];
+
+    const TRAINING_WEEKS = [
+      // Fase 1: Januari
+      { week: 1, phase: 1, month: 'Jan', km: '21 km', isRecovery: false, focus: 'Rustig Zone 2 tempo testen met horloge.', sessions: ['5 km vlak', '6 km vlak', '10 km vlak'] },
+      { week: 2, phase: 1, month: 'Jan', km: '22 km', isRecovery: false, focus: 'Wandelstokken op klimmen rond Sweikhuizen / Stammenderbos.', sessions: ['5 km heuvels', '6 km vlak', '11 km licht glooiend'] },
+      { week: 3, phase: 1, month: 'Jan', km: '25–26 km', isRecovery: false, focus: 'Kleine pasjes bergop, hartslag laag houden.', sessions: ['6 km heuvels', '7 km vlak', '12–13 km glooiend'] },
+      { week: 4, phase: 1, month: 'Jan', km: '17 km', isRecovery: true, focus: 'Herstelweek (-30%): herstel checken, geen druk.', sessions: ['4 km ontspannen', '5 km ontspannen', '8 km ontspannen'] },
+
+      // Fase 2: Februari
+      { week: 5, phase: 2, month: 'Feb', km: '24 km', isRecovery: false, focus: 'Eerste back-to-back! Let op hoe je je maandag/dinsdag voelt.', sessions: ['6 km heuvels', 'Za: 9 km', 'Zo: 9 km'] },
+      { week: 6, phase: 2, month: 'Feb', km: '28 km', isRecovery: false, focus: 'Onverhard terrein + eten elke 60–90 min testen.', sessions: ['7 km heuvels', '7 km vlak', '14 km Zuid-Limburg'] },
+      { week: 7, phase: 2, month: 'Feb', km: '28 km', isRecovery: false, focus: 'Handsfree lijn + stokken testen op steile afdalingen.', sessions: ['6 km heuvels', 'Za: 11 km (hm)', 'Zo: 11 km (hm)'] },
+      { week: 8, phase: 2, month: 'Feb', km: '19 km', isRecovery: true, focus: 'Herstelweek (-30%): volledig bijtanken.', sessions: ['5 km rustig', '5 km rustig', '9 km rustig'] },
+
+      // Fase 3: Maart
+      { week: 9, phase: 3, month: 'Mrt', km: '31 km', isRecovery: false, focus: 'Met volle dagrugzak incl. extra hondenwater.', sessions: ['7 km heuvels', '8 km vlak', '16 km volle dagrugzak'] },
+      { week: 10, phase: 3, month: 'Mrt', km: '33 km', isRecovery: false, focus: 'Energie-inname & herstel tussen 2 heuveldagen.', sessions: ['7 km heuvels', 'Za: 13 km heuvels', 'Zo: 13 km heuvels'] },
+      { week: 11, phase: 3, month: 'Mrt', km: '36 km', isRecovery: false, highlight: 'Generale Repetitie + Proefnacht Tent', focus: 'Proefnacht in de tent met de Border Collie!', sessions: ['6 km loslopen', 'Za: 15 km + tentnacht', 'Zo: 15 km'] },
+      { week: 12, phase: 3, month: 'Mrt', km: '21 km', isRecovery: true, focus: 'Herstelweek (-30%): evalueren wat wel/niet werkte.', sessions: ['5 km rustig', '6 km rustig', '10 km rustig'] },
+
+      // Fase 4: April
+      { week: 13, phase: 4, month: 'Apr', km: '32–33 km', isRecovery: false, focus: 'Langste enkele training in het Heuvelland.', sessions: ['7 km heuvels', '8 km vlak', '17–18 km Heuvelland'] },
+      { week: 14, phase: 4, month: 'Apr', km: '36 km', isRecovery: false, focus: 'Laatste stevige heuvelprikkel — vertrouwen tanken!', sessions: ['6 km rustig', 'Za: 15 km heuvels', 'Zo: 15 km heuvels'] },
+      { week: 15, phase: 4, month: 'Apr', km: '22 km', isRecovery: true, highlight: 'Taperweek', focus: 'Benen fris houden, spullen klaarleggen, paspoort hond & voetveer checken.', sessions: ['6 km soepel', '6 km soepel', '10 km soepel'] },
+      { week: 16, phase: 4, month: 'Apr', km: 'Startweek!', isRecovery: false, highlight: 'Klaar voor Eygelshoven!', focus: 'Begin van de week kort loslopen, verder rust — geniet ervan!', sessions: ['4–5 km loslopen', 'Rust & inpakken', 'START DMT!'] }
+    ];
+
+    const DEFAULT_PACKING = [
+      {
+        id: 'catA',
+        title: 'A. Lichte dagrugzak (max. 4–5 kg)',
+        items: [
+          'Wandelstokken',
+          'Sporthorloge + oplader',
+          'Powerbank + kabeltje',
+          'Telefoon met offline GPX-route',
+          'Water (min. 1,5–2L + hondenwater)',
+          'Snacks & elektrolyten',
+          'Regenjas & laagjeskleding',
+          'Kleine EHBO-set + blarenpleisters',
+          'Licht zitmatje voor pauzes'
+        ]
+      },
+      {
+        id: 'catB',
+        title: 'B. Voor de Border Collie',
+        items: [
+          'EU-dierenpaspoort (geldige rabiës!)',
+          'Heupgordel + korte looplijn (handsfree)',
+          'Inklapbare drinkbak',
+          'Hondenvoer & beloningssnacks',
+          'Tekentang',
+          'Eigen licht kleedje / matje (ruststand)',
+          'Microvezelhanddoek (lössmodder)',
+          'Poepzakjes'
+        ]
+      },
+      {
+        id: 'catC',
+        title: 'C. Optie Tentnacht (Dag 5)',
+        items: [
+          'Lichtgewicht tent',
+          'Slaapmat (goede R-waarde voor april!)',
+          'Warme slaapzak',
+          'Hoofdlampje',
+          'Warm slaapshirt & droge sokken',
+          'Oordopjes',
+          'Klein brandertje / ontbijt (of via shuttle)'
+        ]
+      },
+      {
+        id: 'catD',
+        title: 'D. B&B-nacht & Regelwerk',
+        items: [
+          'Schone droge kleding voor ’s avonds',
+          'Tandenborstel & kleine toiletspullen',
+          'B&B geboekt met gratis annulering',
+          'Voetveer Eijsden–Ternaaien gecheckt',
+          'Afzet- en ophaalafspraken bevestigd'
+        ]
+      }
+    ];
+
+    // ==========================================
+    // STATE & LOCALSTORAGE
+    // ==========================================
+    const STORAGE_KEY = 'dmt_plan_2027_v1';
+
+    let state = {
+      activeTab: 'overzicht',
+      phaseFilter: 'all',
+      completedStages: {},      // { dag1: true }
+      completedSessions: {},    // { 'w1_0': true }
+      packedItems: {},          // { 'catA_0': true }
+      customItems: {            // { catA: ['Extra item'] }
+        catA: [], catB: [], catC: [], catD: []
+      },
+      morningCheck: {
+        hr: 0,
+        sleep: 0,
+        energy: 0,
+        symptoms: 0
+      }
+    };
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state = {
+            ...state,
+            ...parsed,
+            customItems: { catA: [], catB: [], catC: [], catD: [], ...(parsed.customItems || {}) },
+            morningCheck: { hr: 0, sleep: 0, energy: 0, symptoms: 0, ...(parsed.morningCheck || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('Kon opgeslagen gegevens niet laden:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Kon gegevens niet opslaan:', e);
+      }
+      updateAllStats();
+    }
+
+    // ==========================================
+    // NAVIGATIE
+    // ==========================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+
+      // Panels
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) activePanel.classList.add('active');
+
+      // Desktop buttons
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-forest text-white shadow-xs transition-all';
+        } else {
+          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-forest hover:bg-cream transition-all';
+        }
+      });
+
+      // Mobile buttons
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'mob-nav-btn flex flex-col items-center py-1.5 px-1 rounded-xl text-[11px] font-semibold text-forest bg-sageLight transition-colors';
+        } else {
+          btn.className = 'mob-nav-btn flex flex-col items-center py-1.5 px-1 rounded-xl text-[11px] font-medium text-muted hover:text-forest transition-colors';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // RENDER: 7-DAAGSE ROUTE
+    // ==========================================
+    function renderRoute() {
+      const container = document.getElementById('route-list');
+      container.innerHTML = STAGES.map((s, idx) => {
+        const isDone = !!state.completedStages[s.id];
+        const badgeStyles = {
+          home: 'bg-cream text-forest border-sand',
+          rest: 'bg-terracottaLight text-terracotta border-terracotta/30',
+          tent: 'bg-sageLight text-forest border-sage/30',
+          bnb: 'bg-cream text-ink border-sand',
+          finish: 'bg-forest text-white border-forest'
+        }[s.type];
+
+        return `
+          <div class="bg-white rounded-2xl border ${isDone ? 'border-sage bg-sageLight/20' : 'border-sand'} shadow-sm overflow-hidden transition-all print-break-avoid">
+            <div class="p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3">
+              <div class="flex items-start gap-3.5 min-w-0 flex-1 cursor-pointer" onclick="toggleStageDetails('details-${s.id}', 'chev-${s.id}')">
+                <div class="w-11 h-11 rounded-xl ${isDone ? 'bg-forest text-white' : 'bg-cream text-forest'} flex flex-col items-center justify-center shrink-0 font-bold text-xs border border-sand/60">
+                  <span>${s.day}</span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2 mb-1">
+                    <h3 class="font-bold text-ink text-base sm:text-lg ${isDone ? 'line-through text-muted' : ''}">${s.title}</h3>
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-medium border ${badgeStyles}">${s.overnight}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-muted flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="font-medium text-forest">${s.distance}</span>
+                    <span>&bull;</span>
+                    <span>${s.time}</span>
+                  </p>
+                  <p class="text-sm text-ink/80 mt-1.5">${s.summary}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0 no-print">
+                <button onclick="toggleStageDone('${s.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${isDone ? 'bg-forest text-white border-forest' : 'bg-cream text-forest border-sand hover:bg-sageLight'}">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  <span class="hidden sm:inline">${isDone ? 'Voltooid' : 'Afvinken'}</span>
+                </button>
+                <button onclick="toggleStageDetails('details-${s.id}', 'chev-${s.id}')" class="p-2 rounded-xl text-muted hover:bg-cream transition-colors" aria-label="Toon details">
+                  <svg id="chev-${s.id}" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="details-${s.id}" class="stage-details hidden px-5 pb-5 pt-2 border-t border-sand/60 bg-cream/30">
+              <p class="text-sm text-ink/85 leading-relaxed">${s.details}</p>
+              ${s.warning ? `
+                <div class="mt-3 p-3.5 rounded-xl bg-terracottaLight border border-terracotta/30 flex items-start gap-2.5">
+                  <svg class="w-5 h-5 text-terracotta shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                  <p class="text-xs sm:text-sm text-ink font-medium">${s.warning}</p>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleStageDetails(detailsId, chevId) {
+      const el = document.getElementById(detailsId);
+      const chev = document.getElementById(chevId);
+      if (!el) return;
+      el.classList.toggle('hidden');
+      if (chev) chev.classList.toggle('rotate-180');
+    }
+
+    function toggleStageDone(id) {
+      state.completedStages[id] = !state.completedStages[id];
+      saveState();
+      renderRoute();
+    }
+
+    // ==========================================
+    // RENDER: 16-WEKEN OPBOUW
+    // ==========================================
+    function filterPhase(phase) {
+      state.phaseFilter = phase;
+      saveState();
+      renderTraining();
+    }
+
+    function renderTraining() {
+      // Update filter buttons
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        const isMatch = String(btn.dataset.phase) === String(state.phaseFilter);
+        btn.className = isMatch
+          ? 'phase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-forest text-white border-forest shadow-xs transition-all'
+          : 'phase-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white text-muted border-sand hover:border-sage hover:text-forest transition-all';
+      });
+
+      const list = document.getElementById('training-list');
+      const filtered = state.phaseFilter === 'all'
+        ? TRAINING_WEEKS
+        : TRAINING_WEEKS.filter(w => w.phase === Number(state.phaseFilter));
+
+      list.innerHTML = filtered.map(w => {
+        const doneCount = w.sessions.filter((_, i) => state.completedSessions[`w${w.week}_${i}`]).length;
+        const allDone = doneCount === w.sessions.length;
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${allDone ? 'border-sage bg-sageLight/15' : (w.isRecovery ? 'border-terracotta/30 bg-terracottaLight/25' : 'border-sand')} shadow-sm flex flex-col justify-between print-break-avoid">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${allDone ? 'bg-forest text-white' : 'bg-cream text-forest'}">Week ${w.week}</span>
+                  <span class="text-xs font-medium text-muted">${w.month} · Fase ${w.phase}</span>
+                </div>
+                <span class="text-xs font-semibold text-forest bg-sageLight px-2.5 py-1 rounded-lg">${w.km}</span>
+              </div>
+
+              ${w.isRecovery ? `<span class="inline-block mb-2 text-[11px] font-semibold uppercase tracking-wider text-terracotta">Herstelweek (-30%)</span>` : ''}
+              ${w.highlight ? `<span class="inline-block mb-2 text-[11px] font-semibold uppercase tracking-wider text-terracotta bg-terracottaLight px-2 py-0.5 rounded-md">${w.highlight}</span>` : ''}
+
+              <!-- 3 Sessies -->
+              <div class="space-y-2 my-3">
+                ${w.sessions.map((sess, i) => {
+                  const key = `w${w.week}_${i}`;
+                  const checked = !!state.completedSessions[key];
+                  return `
+                    <div class="flex items-center">
+                      <input type="checkbox" id="${key}" class="custom-check hidden" ${checked ? 'checked' : ''} onchange="toggleSession('${key}')">
+                      <label for="${key}" class="flex items-center gap-2.5 cursor-pointer select-none w-full py-1">
+                        <span class="check-box w-5 h-5 rounded-md border border-sand bg-cream flex items-center justify-center shrink-0 transition-colors">
+                          <svg class="w-3.5 h-3.5 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </span>
+                        <span class="check-text text-sm text-ink font-medium transition-colors">${sess}</span>
+                      </label>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="pt-3 mt-2 border-t border-sand/60">
+              <p class="text-xs text-muted leading-relaxed"><strong class="text-forest">Focus:</strong> ${w.focus}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSession(key) {
+      state.completedSessions[key] = !state.completedSessions[key];
+      saveState();
+      renderTraining();
+    }
+
+    // ==========================================
+    // RENDER: OCHTENDCHECK STOPLICHT
+    // ==========================================
+    function setCheck(group, val) {
+      state.morningCheck[group] = val;
+      saveState();
+      renderMorningCheck();
+    }
+
+    function resetMorningCheck() {
+      state.morningCheck = { hr: 0, sleep: 0, energy: 0, symptoms: 0 };
+      saveState();
+      renderMorningCheck();
+    }
+
+    function renderMorningCheck() {
+      const mc = state.morningCheck;
+
+      // Highlight geselecteerde knoppen
+      ['hr', 'sleep', 'energy', 'symptoms'].forEach(group => {
+        const container = document.querySelector(`[data-check-group="${group}"]`);
+        if (!container) return;
+        container.querySelectorAll('.check-opt-btn').forEach(btn => {
+          const val = Number(btn.dataset.val);
+          if (mc[group] === val) {
+            const activeColors = val === 0
+              ? 'bg-forest text-white border-forest'
+              : val === 1
+                ? 'bg-terracotta text-white border-terracotta'
+                : 'bg-red-700 text-white border-red-700';
+            btn.className = `check-opt-btn p-2.5 rounded-xl border text-xs sm:text-sm font-semibold shadow-xs transition-all ${activeColors}`;
+          } else {
+            btn.className = 'check-opt-btn p-2.5 rounded-xl border border-sand bg-cream/60 text-muted hover:bg-cream text-xs sm:text-sm font-medium transition-all';
+          }
+        });
+      });
+
+      // Bereken stoplichtstatus
+      const values = [mc.hr, mc.sleep, mc.energy, mc.symptoms];
+      const totalScore = values.reduce((a, b) => a + b, 0);
+      const hasRedFlag = values.some(v => v === 2);
+
+      const box = document.getElementById('stoplicht-result');
+      if (hasRedFlag || totalScore >= 4) {
+        // ROOD
+        box.className = 'rounded-2xl p-5 border-2 bg-red-50 border-red-300 text-red-950 transition-all';
+        box.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-4 h-4 rounded-full bg-red-600 mt-1 shrink-0 ring-4 ring-red-200"></span>
+            <div>
+              <h4 class="font-bold text-base mb-1">ROOD · Plan B actief</h4>
+              <p class="text-sm leading-relaxed opacity-90">
+                Neem zonder schuldgevoel een extra rustdag thuis in Puth. Je doel is gezond en met trots in Maastricht aankomen, niet koste wat kost vandaag doorlopen.
+              </p>
+            </div>
+          </div>
+        `;
+      } else if (totalScore >= 2) {
+        // ORANJE
+        box.className = 'rounded-2xl p-5 border-2 bg-terracottaLight border-terracotta/50 text-ink transition-all';
+        box.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-4 h-4 rounded-full bg-terracotta mt-1 shrink-0 ring-4 ring-terracotta/25"></span>
+            <div>
+              <h4 class="font-bold text-base mb-1 text-terracotta">ORANJE · Voorzichtig bijsturen</h4>
+              <p class="text-sm leading-relaxed text-ink/85">
+                Tempo omlaag, extra hartslagpauzes bergop, en overweeg de etappe in te korten naar 10–12 km. Laat je gerust eerder ophalen naar Puth.
+              </p>
+            </div>
+          </div>
+        `;
+      } else {
+        // GROEN
+        box.className = 'rounded-2xl p-5 border-2 bg-sageLight border-sage/50 text-ink transition-all';
+        box.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-4 h-4 rounded-full bg-forest mt-1 shrink-0 ring-4 ring-forest/20"></span>
+            <div>
+              <h4 class="font-bold text-base mb-1 text-forest">GROEN · Klaar voor vertrek</h4>
+              <p class="text-sm leading-relaxed text-ink/85">
+                Loop de geplande etappe op rustig Zone 2 tempo. Geniet van de uitzichten, je wandelstokken en je Border Collie!
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ==========================================
+    // RENDER: PAKLIJST
+    // ==========================================
+    function renderPacking() {
+      const container = document.getElementById('packing-categories');
+      container.innerHTML = DEFAULT_PACKING.map(cat => {
+        const custom = state.customItems[cat.id] || [];
+        const allItems = [
+          ...cat.items.map((text, idx) => ({ key: `${cat.id}_d_${idx}`, text, isCustom: false })),
+          ...custom.map((text, idx) => ({ key: `${cat.id}_c_${idx}`, text, isCustom: true, customIdx: idx }))
+        ];
+
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-sand shadow-sm flex flex-col justify-between print-break-avoid">
+            <div>
+              <h3 class="font-bold text-forest text-base mb-3 pb-2 border-b border-sand/70">${cat.title}</h3>
+              <div class="space-y-2 mb-4">
+                ${allItems.map(item => {
+                  const checked = !!state.packedItems[item.key];
+                  return `
+                    <div class="flex items-center justify-between gap-2 group">
+                      <div class="flex items-center flex-1 min-w-0">
+                        <input type="checkbox" id="${item.key}" class="custom-check hidden" ${checked ? 'checked' : ''} onchange="togglePackItem('${item.key}')">
+                        <label for="${item.key}" class="flex items-center gap-2.5 cursor-pointer select-none w-full py-0.5">
+                          <span class="check-box w-5 h-5 rounded-md border border-sand bg-cream flex items-center justify-center shrink-0 transition-colors">
+                            <svg class="w-3.5 h-3.5 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                          </span>
+                          <span class="check-text text-sm text-ink leading-snug transition-colors">${escapeHtml(item.text)}</span>
+                        </label>
+                      </div>
+                      ${item.isCustom ? `
+                        <button onclick="removeCustomItem('${cat.id}', ${item.customIdx})" class="text-muted hover:text-red-600 p-1 opacity-70 hover:opacity-100 no-print" title="Verwijder item">
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                      ` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Eigen item toevoegen -->
+            <form onsubmit="addCustomItem(event, '${cat.id}')" class="flex gap-2 pt-2 border-t border-sand/60 no-print">
+              <input type="text" id="input-${cat.id}" placeholder="Eigen item toevoegen..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-cream/70 border border-sand text-xs sm:text-sm focus:outline-none focus:border-forest" maxlength="80">
+              <button type="submit" class="px-3 py-2 rounded-xl bg-forest text-white text-xs font-semibold hover:bg-forestDark transition-colors shrink-0">+ Toevoegen</button>
+            </form>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePackItem(key) {
+      state.packedItems[key] = !state.packedItems[key];
+      saveState();
+      renderPacking();
+    }
+
+    function addCustomItem(e, catId) {
+      e.preventDefault();
+      const input = document.getElementById(`input-${catId}`);
+      const val = input.value.trim();
+      if (!val) return;
+      if (!state.customItems[catId]) state.customItems[catId] = [];
+      state.customItems[catId].push(val);
+      input.value = '';
+      saveState();
+      renderPacking();
+    }
+
+    function removeCustomItem(catId, idx) {
+      state.customItems[catId].splice(idx, 1);
+      // Opschonen van vinkjes voor custom items in deze categorie
+      Object.keys(state.packedItems).forEach(k => {
+        if (k.startsWith(`${catId}_c_`)) delete state.packedItems[k];
+      });
+      saveState();
+      renderPacking();
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmResetPacking() {
+      state.packedItems = {};
+      saveState();
+      renderPacking();
+      closeResetModal();
+    }
+
+    // ==========================================
+    // STATISTIEKEN & HELPERS
+    // ==========================================
+    function updateAllStats() {
+      // 1. Training
+      const totalSessions = TRAINING_WEEKS.reduce((sum, w) => sum + w.sessions.length, 0);
+      const doneSessions = Object.values(state.completedSessions).filter(Boolean).length;
+      const trainPct = Math.round((doneSessions / totalSessions) * 100);
+
+      document.getElementById('stat-training-pct').textContent = `${trainPct}%`;
+      document.getElementById('stat-training-text').textContent = `${doneSessions} / ${totalSessions} sessies`;
+      document.getElementById('stat-training-bar').style.width = `${trainPct}%`;
+
+      const trainLabel = document.getElementById('training-progress-label');
+      const trainBar = document.getElementById('training-progress-bar');
+      if (trainLabel) trainLabel.textContent = `${doneSessions} / ${totalSessions} sessies (${trainPct}%)`;
+      if (trainBar) trainBar.style.width = `${trainPct}%`;
+
+      // 2. Route
+      const totalStages = STAGES.length;
+      const doneStages = STAGES.filter(s => state.completedStages[s.id]).length;
+      const routePct = Math.round((doneStages / totalStages) * 100);
+
+      document.getElementById('stat-route-pct').textContent = `${routePct}%`;
+      document.getElementById('stat-route-text').textContent = `${doneStages} / ${totalStages} dagen`;
+      document.getElementById('stat-route-bar').style.width = `${routePct}%`;
+
+      const routeBadge = document.getElementById('route-badge');
+      if (routeBadge) routeBadge.textContent = `${doneStages} van ${totalStages} voltooid`;
+
+      // 3. Paklijst
+      let totalPack = 0;
+      let donePack = 0;
+      DEFAULT_PACKING.forEach(cat => {
+        cat.items.forEach((_, idx) => {
+          totalPack++;
+          if (state.packedItems[`${cat.id}_d_${idx}`]) donePack++;
+        });
+        (state.customItems[cat.id] || []).forEach((_, idx) => {
+          totalPack++;
+          if (state.packedItems[`${cat.id}_c_${idx}`]) donePack++;
+        });
+      });
+      const packPct = totalPack > 0 ? Math.round((donePack / totalPack) * 100) : 0;
+
+      document.getElementById('stat-pack-pct').textContent = `${packPct}%`;
+      document.getElementById('stat-pack-text').textContent = `${donePack} / ${totalPack} items`;
+      document.getElementById('stat-pack-bar').style.width = `${packPct}%`;
+
+      const packCounter = document.getElementById('pack-counter');
+      if (packCounter) packCounter.textContent = `${donePack} / ${totalPack} ingepakt`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // ==========================================
+    // INITIALISATIE
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderRoute();
+      renderTraining();
+      renderMorningCheck();
+      renderPacking();
+      updateAllStats();
+      switchTab(state.activeTab || 'overzicht');
+    });
+  </script>
+</body>
+</html>
