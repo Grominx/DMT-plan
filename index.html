@@ -135,13 +135,20 @@
           <button onclick="switchTab('paklijst')" data-tab="paklijst" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-all">Hond &amp; Paklijst</button>
         </nav>
 
-        <!-- Print knop -->
-        <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-sand text-forest hover:bg-sageLight text-xs sm:text-sm font-medium transition-colors shadow-sm shrink-0" title="Print of sla op als PDF">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
-          </svg>
-          <span class="hidden sm:inline">Print / PDF</span>
-        </button>
+        <!-- Actieknoppen: Sync & Print -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openSyncModal()" id="sync-status-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-sand text-muted hover:bg-sageLight hover:text-forest text-xs sm:text-sm font-medium transition-colors shadow-sm" title="Synchronisatie tussen telefoon en laptop">
+            <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-sand shrink-0"></span>
+            <span id="sync-label" class="hidden sm:inline">Alleen lokaal</span>
+          </button>
+
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white border border-sand text-forest hover:bg-sageLight text-xs sm:text-sm font-medium transition-colors shadow-sm" title="Print of sla op als PDF">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+            </svg>
+            <span class="hidden sm:inline">Print / PDF</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -568,6 +575,74 @@
     </div>
   </div>
 
+  <!-- GitHub Gist Sync Modal -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-ink/45 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-sand max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-forest">Synchronisatie (GitHub Gist)</h3>
+          <p class="text-xs sm:text-sm text-muted mt-0.5">Houd je voortgang automatisch gelijk tussen telefoon en laptop.</p>
+        </div>
+        <button onclick="closeSyncModal()" class="p-1.5 rounded-xl text-muted hover:bg-cream hover:text-ink" aria-label="Sluiten">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Status melding binnen modal -->
+      <div id="sync-modal-status" class="mb-4 p-3 rounded-xl bg-cream border border-sand text-xs sm:text-sm text-ink flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-sand shrink-0"></span>
+        <span>Nog niet gekoppeld — voortgang wordt alleen op dit apparaat opgeslagen.</span>
+      </div>
+
+      <!-- Invoervelden -->
+      <div class="space-y-3.5 mb-5">
+        <div>
+          <label for="gist-id-input" class="block text-xs font-semibold text-ink mb-1">GitHub Gist ID</label>
+          <input type="text" id="gist-id-input" placeholder="Bijv. a1b2c3d4e5f67890..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream/70 border border-sand text-sm focus:outline-none focus:border-forest" autocomplete="off">
+        </div>
+
+        <div>
+          <label for="gist-token-input" class="block text-xs font-semibold text-ink mb-1">Personal Access Token (alleen Gist-rechten)</label>
+          <div class="relative">
+            <input type="password" id="gist-token-input" placeholder="ghp_... of github_pat_..." class="w-full pl-3.5 pr-11 py-2.5 rounded-xl bg-cream/70 border border-sand text-sm focus:outline-none focus:border-forest" autocomplete="off">
+            <button type="button" onclick="toggleTokenVisibility()" class="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-muted hover:text-forest" title="Toon/verberg token">
+              <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primaire knop -->
+      <button onclick="connectAndSyncGist()" id="connect-sync-btn" class="w-full py-2.5 px-4 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-forestDark transition-colors shadow-sm mb-3">
+        Koppelen &amp; Synchroniseren
+      </button>
+
+      <!-- Gekoppelde extra opties -->
+      <div id="sync-connected-actions" class="hidden pt-4 mt-3 border-t border-sand space-y-2.5">
+        <button onclick="copyPairingLink()" class="w-full py-2.5 px-4 rounded-xl bg-sageLight text-forest border border-sage/30 font-semibold text-sm hover:bg-sage hover:text-white transition-colors flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+          Kopieer koppel-link voor ander apparaat
+        </button>
+        <p class="text-[11px] text-muted leading-relaxed text-center">
+          Stuur deze link naar je telefoon of laptop. Zodra je hem opent, wordt dat apparaat automatisch gekoppeld en verdwijnt de code direct uit de adresbalk.
+        </p>
+        <button onclick="disconnectGist()" class="w-full py-2 px-4 rounded-xl text-xs font-medium text-red-700 hover:bg-red-50 transition-colors">
+          Koppeling verbreken (lokale voortgang blijft bewaard)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notificatie -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-3 no-print">
+    <div id="toast-box" class="px-4 py-2.5 rounded-xl bg-forest text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 max-w-[90vw]">
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
   <script>
     // ==========================================
     // DATA DEFINITIES
@@ -740,10 +815,21 @@
     // STATE & LOCALSTORAGE
     // ==========================================
     const STORAGE_KEY = 'dmt_plan_2027_v1';
+    const SYNC_CONFIG_KEY = 'dmt_sync_config_v1';
+    const GIST_FILENAME = 'dmt-voortgang.json';
+
+    let syncConfig = {
+      gistId: '',
+      token: ''
+    };
+    let syncTimeout = null;
+    let pendingSync = false;
+    let toastTimer = null;
 
     let state = {
       activeTab: 'overzicht',
       phaseFilter: 'all',
+      lastUpdated: 0,
       completedStages: {},      // { dag1: true }
       completedSessions: {},    // { 'w1_0': true }
       packedItems: {},          // { 'catA_0': true }
@@ -770,40 +856,309 @@
             morningCheck: { hr: 0, sleep: 0, energy: 0, symptoms: 0, ...(parsed.morningCheck || {}) }
           };
         }
+        const savedSync = localStorage.getItem(SYNC_CONFIG_KEY);
+        if (savedSync) {
+          syncConfig = { gistId: '', token: '', ...JSON.parse(savedSync) };
+        }
       } catch (e) {
         console.warn('Kon opgeslagen gegevens niet laden:', e);
       }
     }
 
-    function saveState() {
+    function saveState(fromRemote = false) {
+      if (!fromRemote) {
+        state.lastUpdated = Date.now();
+      }
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
         console.warn('Kon gegevens niet opslaan:', e);
       }
       updateAllStats();
+
+      if (!fromRemote && isSyncConfigured()) {
+        scheduleGistSync();
+      }
     }
 
     // ==========================================
-    // NAVIGATIE
+    // GITHUB GIST SYNCHRONISATIE
     // ==========================================
-    function switchTab(tabId) {
-      state.activeTab = tabId;
-      saveState();
+    function isSyncConfigured() {
+      return Boolean(syncConfig.gistId && syncConfig.token);
+    }
 
-      // Panels
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const activePanel = document.getElementById(`tab-${tabId}`);
-      if (activePanel) activePanel.classList.add('active');
+    function updateSyncBadge(status, customText) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      const modalStatus = document.getElementById('sync-modal-status');
+      const connectedActions = document.getElementById('sync-connected-actions');
 
-      // Desktop buttons
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold bg-forest text-white shadow-xs transition-all';
-        } else {
-          btn.className = 'nav-btn px-3.5 py-2 rounded-lg text-sm font-medium text-muted hover:text-forest hover:bg-cream transition-all';
+      const styles = {
+        local: { dot: 'bg-sand', text: 'Alleen lokaal', modal: 'Nog niet gekoppeld — voortgang wordt alleen lokaal opgeslagen.' },
+        synced: { dot: 'bg-forest', text: 'Gesynchroniseerd', modal: 'Gekoppeld met GitHub Gist. Elke wijziging wordt automatisch opgeslagen.' },
+        saving: { dot: 'bg-terracotta animate-pulse', text: 'Opslaan...', modal: 'Bezig met synchroniseren naar GitHub Gist...' },
+        offline: { dot: 'bg-red-500', text: 'Offline', modal: 'Geen verbinding — wijzigingen worden lokaal bewaard en straks automatisch gesynchroniseerd.' }
+      };
+
+      const cfg = styles[status] || styles.local;
+      if (dot) dot.className = `w-2.5 h-2.5 rounded-full shrink-0 ${cfg.dot}`;
+      if (label) label.textContent = customText || cfg.text;
+      if (modalStatus) {
+        modalStatus.innerHTML = `<span class="w-2.5 h-2.5 rounded-full shrink-0 ${cfg.dot}"></span><span>${customText || cfg.modal}</span>`;
+      }
+      if (connectedActions) {
+        connectedActions.classList.toggle('hidden', !isSyncConfigured());
+      }
+    }
+
+    function showToast(message, isError = false) {
+      const container = document.getElementById('toast-container');
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-text');
+      if (!container || !box || !text) return;
+
+      text.textContent = message;
+      box.className = `px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-medium shadow-lg flex items-center gap-2 max-w-[90vw] ${isError ? 'bg-red-700' : 'bg-forest'}`;
+      container.classList.remove('opacity-0', 'translate-y-3');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('opacity-0', 'translate-y-3');
+      }, 3500);
+    }
+
+    function openSyncModal() {
+      document.getElementById('gist-id-input').value = syncConfig.gistId || '';
+      document.getElementById('gist-token-input').value = syncConfig.token || '';
+      updateSyncBadge(isSyncConfigured() ? (navigator.onLine ? (pendingSync ? 'saving' : 'synced') : 'offline') : 'local');
+      document.getElementById('sync-modal').classList.remove('hidden');
+    }
+
+    function closeSyncModal() {
+      document.getElementById('sync-modal').classList.add('hidden');
+    }
+
+    function toggleTokenVisibility() {
+      const input = document.getElementById('gist-token-input');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    async function connectAndSyncGist() {
+      const gistId = document.getElementById('gist-id-input').value.trim();
+      const token = document.getElementById('gist-token-input').value.trim();
+
+      if (!gistId || !token) {
+        showToast('Vul zowel de Gist ID als het Token in.', true);
+        return;
+      }
+
+      syncConfig = { gistId, token };
+      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+      updateSyncBadge('saving');
+
+      const ok = await pullFromGist(true);
+      if (ok) {
+        showToast('Gekoppeld & voortgang gesynchroniseerd!');
+      }
+    }
+
+    async function pullFromGist(isInitial = false) {
+      if (!isSyncConfigured()) return false;
+      if (!navigator.onLine) {
+        updateSyncBadge('offline');
+        return false;
+      }
+
+      try {
+        updateSyncBadge('saving');
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`, {
+          method: 'GET',
+          headers: {
+            'Authorization': `Bearer ${syncConfig.token}`,
+            'Accept': 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        });
+
+        if (!res.ok) {
+          throw new Error(`GitHub fout (${res.status})`);
         }
-      });
+
+        const data = await res.json();
+        const fileObj = data.files && data.files[GIST_FILENAME];
+        let remoteState = null;
+
+        if (fileObj && fileObj.content) {
+          try {
+            const parsed = JSON.parse(fileObj.content);
+            if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+              remoteState = parsed;
+            }
+          } catch (e) {
+            console.warn('Gist inhoud was geen geldige JSON, overschrijven met lokale data.');
+          }
+        }
+
+        if (remoteState && (remoteState.lastUpdated || 0) >= (state.lastUpdated || 0)) {
+          // Remote is nieuwer of gelijk: laad remote state
+          state = {
+            ...state,
+            ...remoteState,
+            customItems: { catA: [], catB: [], catC: [], catD: [], ...(remoteState.customItems || {}) },
+            morningCheck: { hr: 0, sleep: 0, energy: 0, symptoms: 0, ...(remoteState.morningCheck || {}) }
+          };
+          saveState(true);
+          rerenderAllUI();
+          updateSyncBadge('synced');
+        } else {
+          // Gist is leeg of lokaal is nieuwer: upload lokale voortgang
+          await pushToGist();
+        }
+        return true;
+      } catch (err) {
+        console.error('Fout bij ophalen uit Gist:', err);
+        updateSyncBadge('offline', 'Sync-fout (controleer gegevens)');
+        if (isInitial) {
+          showToast('Koppelen mislukt. Controleer Gist ID en Token.', true);
+        }
+        return false;
+      }
+    }
+
+    function scheduleGistSync() {
+      if (!isSyncConfigured()) return;
+      updateSyncBadge('saving');
+      clearTimeout(syncTimeout);
+      syncTimeout = setTimeout(() => {
+        pushToGist();
+      }, 1000);
+    }
+
+    async function pushToGist() {
+      if (!isSyncConfigured()) return;
+      if (!navigator.onLine) {
+        pendingSync = true;
+        updateSyncBadge('offline');
+        return;
+      }
+
+      try {
+        updateSyncBadge('saving');
+        const payload = {
+          files: {
+            [GIST_FILENAME]: {
+              content: JSON.stringify(state, null, 2)
+            }
+          }
+        };
+
+        const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(syncConfig.gistId)}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `Bearer ${syncConfig.token}`,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error(`GitHub PATCH fout (${res.status})`);
+
+        pendingSync = false;
+        updateSyncBadge('synced');
+      } catch (err) {
+        console.error('Fout bij opslaan naar Gist:', err);
+        pendingSync = true;
+        updateSyncBadge('offline');
+      }
+    }
+
+    function copyPairingLink() {
+      if (!isSyncConfigured()) return;
+      const encoded = btoa(JSON.stringify({ g: syncConfig.gistId, t: syncConfig.token }));
+      const baseUrl = window.location.origin + window.location.pathname + window.location.search;
+      const pairingUrl = `${baseUrl}#sync=${encoded}`;
+
+      // Kopieer via tijdelijk textarea + execCommand voor brede compatibiliteit
+      const ta = document.createElement('textarea');
+      ta.value = pairingUrl;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Koppel-link gekopieerd! Plak hem op je andere apparaat.');
+      } catch (e) {
+        showToast('Kon niet automatisch kopiëren.', true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function disconnectGist() {
+      syncConfig = { gistId: '', token: '' };
+      pendingSync = false;
+      clearTimeout(syncTimeout);
+      localStorage.removeItem(SYNC_CONFIG_KEY);
+      document.getElementById('gist-id-input').value = '';
+      document.getElementById('gist-token-input').value = '';
+      updateSyncBadge('local');
+      showToast('Koppeling verbroken. Lokale voortgang is bewaard.');
+    }
+
+    async function checkSyncHashOnLoad() {
+      const hash = window.location.hash || '';
+      if (hash.startsWith('#sync=')) {
+        try {
+          const encoded = hash.slice(6);
+          const decoded = JSON.parse(atob(encoded));
+          if (decoded && decoded.g && decoded.t) {
+            syncConfig = { gistId: decoded.g, token: decoded.t };
+            localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(syncConfig));
+            // Verwijder gevoelige hash direct uit de adresbalk
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+            const ok = await pullFromGist(true);
+            if (ok) {
+              showToast('Apparaat gekoppeld & voortgang gesynchroniseerd!');
+            }
+            return;
+          }
+        } catch (e) {
+          console.warn('Ongeldige koppel-link:', e);
+        }
+      }
+
+      if (isSyncConfigured()) {
+        await pullFromGist(false);
+      } else {
+        updateSyncBadge('local');
+      }
+    }
+
+    function rerenderAllUI() {
+      renderRoute();
+      renderTraining();
+      renderMorningCheck();
+      renderPacking();
+      updateAllStats();
+    }
+
+    window.addEventListener('online', () => {
+      if (isSyncConfigured()) {
+        if (pendingSync) {
+          pushToGist();
+        } else {
+          pullFromGist(false);
+        }
+      }
+    });
+
+    window.addEventListener('offline', () => {
+      if (isSyncConfigured()) {
+        updateSyncBadge('offline');
+      }
+    });
 
       // Mobile buttons
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
@@ -1213,12 +1568,9 @@
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      renderRoute();
-      renderTraining();
-      renderMorningCheck();
-      renderPacking();
-      updateAllStats();
+      rerenderAllUI();
       switchTab(state.activeTab || 'overzicht');
+      checkSyncHashOnLoad();
     });
   </script>
 </body>
