@@ -874,6 +874,228 @@
 
     .divider { height: 1px; background: var(--border); margin: 16px 0; }
 
+
+    /* LOGISTIEK PER ETAPPE (VERVOER & MEELOPERS) */
+    .stage-logistics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 580px) {
+      .stage-logistics { grid-template-columns: 1fr; }
+    }
+    .logistics-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+    .logistics-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.87rem;
+      background: #fafaf8;
+      color: var(--text);
+    }
+
+    /* VRIJ KLADBLOK */
+    .notepad-area {
+      width: 100%;
+      min-height: 110px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.91rem;
+      line-height: 1.5;
+      background: #fcfcf9;
+      color: var(--text);
+      resize: vertical;
+      margin-top: 8px;
+    }
+    .notepad-area:focus, .stage-note:focus, .logistics-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    /* COMPACT UITKLAPBLOK TIPS */
+    details.tips-drawer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    details.tips-drawer summary {
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--primary-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.tips-drawer summary::-webkit-details-marker { display: none; }
+    details.tips-drawer summary::after {
+      content: "\25BC";
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    details.tips-drawer[open] summary::after { transform: rotate(180deg); }
+    .tips-drawer-body {
+      padding: 0 18px 18px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    /* INKLAPBARE WEKEN IN 16-WEKEN OPBOUW */
+    .week-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .week-header {
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .week-header:hover { background: #f9fbf9; }
+    .week-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .week-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .week-chevron {
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    .week-card.open .week-chevron { transform: rotate(180deg); }
+    .week-body {
+      display: none;
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .week-card.open .week-body { display: block; }
+
+    /* INKLAPBARE LOCATIELIJST OP KAART */
+    .places-collapse-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* WEERGAVE MODAL & SCHAKELAARS */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--primary); }
+    .preset-btn.active {
+      background: var(--primary-pale);
+      border-color: var(--primary);
+    }
+    .preset-btn strong { display: block; font-size: 0.9rem; color: var(--primary-dark); }
+    .preset-btn span { display: block; font-size: 0.77rem; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+    .pref-group-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 11px;
+      background: var(--surface-soft);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .toggle-row-text strong { display: block; font-size: 0.88rem; color: var(--text); }
+    .toggle-row-text span { display: block; font-size: 0.77rem; color: var(--muted); }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5d0;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+
+    .hidden-el { display: none !important; }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -944,8 +1166,8 @@
 <main>
   <!-- TAB 1: OVERZICHT -->
   <section id="tab-overzicht" class="panel active">
-    <div class="stats-grid">
-      <div class="stat-card" data-jump="route">
+    <div class="stats-grid" id="overviewStats">
+      <div class="stat-card" data-jump="route" id="statCardStages">
         <div class="stat-top">
           <span class="stat-label">Etappes</span>
           <span class="stat-pct" id="pctStages">0%</span>
@@ -953,7 +1175,7 @@
         <div class="stat-value" id="statStages">0 / 7</div>
         <div class="progress-bar"><div class="progress-fill" id="barStages"></div></div>
       </div>
-      <div class="stat-card" data-jump="training">
+      <div class="stat-card" data-jump="training" id="statCardSessions">
         <div class="stat-top">
           <span class="stat-label">Training</span>
           <span class="stat-pct" id="pctSessions">0%</span>
@@ -961,7 +1183,7 @@
         <div class="stat-value" id="statSessions">0 / 48</div>
         <div class="progress-bar"><div class="progress-fill" id="barSessions"></div></div>
       </div>
-      <div class="stat-card" data-jump="hond">
+      <div class="stat-card" data-jump="hond" id="statCardPack">
         <div class="stat-top">
           <span class="stat-label">Paklijst</span>
           <span class="stat-pct" id="pctPack">0%</span>
@@ -973,64 +1195,72 @@
 
     <div class="card">
       <h2>De tocht in &eacute;&eacute;n oogopslag</h2>
-      <p class="muted">Door thuis slapen in Puth slim te combineren met een kort kampeer- en B&amp;B-blok in de Voerstreek, behoud je maximale herstelruimte in de eerste helft &eacute;n het echte langeafstandsgevoel in de tweede helft.</p>
+      <p class="muted">Hybride punt-naar-punt vanuit Puth: rustig starten vanuit eigen bed, een vaste rustdag halverwege en daarna het mooiste deel met 1 nacht tent en 1 nacht B&amp;B.</p>
 
       <div class="route-strip">
         <div class="strip-step">
           <div class="step-tag">Dag 1 &ndash; 3</div>
           <strong>Eygelshoven &rarr; Gulpen</strong>
-          <span>Ca. 16&ndash;19 km/dag &bull; Lichte dagrugzak &bull; Slapen in Puth</span>
+          <span>16&ndash;19 km/dag &bull; Dagrugzak &bull; Slapen in Puth</span>
         </div>
         <div class="strip-step rest">
           <div class="step-tag">Dag 4</div>
           <strong>Vaste Rustdag</strong>
-          <span>36 uur echt herstel thuis &bull; Flexibel uit te breiden</span>
+          <span>36 uur herstel thuis &bull; Flexibel schuiven</span>
         </div>
         <div class="strip-step camp">
           <div class="step-tag">Dag 5 &ndash; 6</div>
           <strong>Gulpen &rarr; Voerstreek</strong>
-          <span>1 nacht tent (Epen/Teuven) &bull; 1 nacht hondvriendelijke B&amp;B</span>
+          <span>1 nacht tent &bull; 1 nacht hondvriendelijke B&amp;B</span>
         </div>
         <div class="strip-step">
           <div class="step-tag">Dag 7</div>
           <strong>Eijsden &rarr; Maastricht</strong>
-          <span>Over de Maas &amp; Sint-Pietersberg naar de finish!</span>
+          <span>Over de Maas &amp; Sint-Pietersberg naar de finish</span>
         </div>
       </div>
 
       <div class="quick-actions">
-        <button type="button" class="btn-primary" data-jump="kaart">Open interactieve kaart</button>
-        <button type="button" class="btn-secondary" data-jump="herstel">Ochtendcheck invullen</button>
-        <button type="button" class="btn-secondary" data-jump="route">Bekijk alle 7 etappes</button>
+        <button type="button" class="btn-primary" data-jump="kaart" data-requires-tab="kaart">Open kaart</button>
+        <button type="button" class="btn-secondary" data-jump="route" data-requires-tab="route">7 etappes &amp; vervoer</button>
+        <button type="button" class="btn-secondary" data-jump="herstel" data-requires-tab="herstel">Ochtendcheck</button>
+        <button type="button" class="btn-secondary" id="quickPrefsBtn">Weergave aanpassen</button>
       </div>
     </div>
 
-    <div class="pillars-grid">
-      <div class="pillar-card">
-        <div class="pillar-icon">&#9968;</div>
-        <h3>Slim onder je kunnen</h3>
-        <p>Je hebt de bergervaring en spullen al. De winst zit nu in rustig klimmen op hartslag en het voorkomen van meerdaagse stapeling.</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-icon">&#9829;</div>
-        <h3>Ochtendcheck &amp; Plan B</h3>
-        <p>Elke ochtend checken we rusthartslag, slaap en energie. Bij oranje of rood kort je zonder schuldgevoel in of pak je een extra dag in Puth.</p>
-      </div>
-      <div class="pillar-card">
-        <div class="pillar-icon">&#128062;</div>
-        <h3>Samen met de Border Collie</h3>
-        <p>Fitte hond van 2,5 jaar: let op EU-paspoort + rabi&euml;s (DE/BE), voorjaarsvee in de wei, handsfree heupgordel met stokken en ruststand na de etappe.</p>
-      </div>
+    <div class="card" id="overviewNotepadCard">
+      <h2>Mijn Kladblok</h2>
+      <p class="muted">Voor losse aantekeningen, data-idee&euml;n, telefoonnummers van B&amp;B&rsquo;s of dingen die je later wilt uitzoeken. Slaat automatisch op.</p>
+      <textarea class="notepad-area" id="freeNotesInput" placeholder="Bijv. mogelijke startdatum, bellen met B&amp;B De Plank, vragen wie Dag 3 meeloopt..."></textarea>
     </div>
 
-    <div class="card">
-      <h2>Belangrijk om vooraf te checken</h2>
-      <ul class="bullet-list">
-        <li><strong>Voetveer Eijsden &ndash; Ternaaien (Dag 7):</strong> Vaart in het voorjaar niet altijd dagelijks en stopt bij hoog water. Check de vaartijden kort voor vertrek; met eigen vervoer is de brug bij Vis&eacute; of Maastricht snel geregeld.</li>
-        <li><strong>Boekingen flexibel houden:</strong> Boek de B&amp;B voor Dag 6 met gratis annuleren. Voor de tentnacht op Dag 5 kun je kampeerspullen eventueel op de camping laten afgeven.</li>
-        <li><strong>Meelopers briefen:</strong> Loopt er iemand mee op een etappe? Spreek vooraf af dat <em>jij</em> altijd het tempo en de pauzes bepaalt.</li>
-      </ul>
-    </div>
+    <details class="tips-drawer" id="overviewTipsWrap">
+      <summary>Handige tips &amp; aandachtspunten vooraf</summary>
+      <div class="tips-drawer-body">
+        <div class="pillars-grid" style="margin-bottom:12px;">
+          <div class="pillar-card" style="box-shadow:none;">
+            <div class="pillar-icon">&#9968;</div>
+            <h3>Slim onder je kunnen</h3>
+            <p>Je hebt de bergervaring en spullen al. De winst zit nu in rustig klimmen op hartslag en het voorkomen van meerdaagse stapeling.</p>
+          </div>
+          <div class="pillar-card" style="box-shadow:none;">
+            <div class="pillar-icon">&#9829;</div>
+            <h3>Ochtendcheck &amp; Plan B</h3>
+            <p>Bij oranje of rode herstelsignalen kort je zonder schuldgevoel in of pak je een extra dag in Puth.</p>
+          </div>
+          <div class="pillar-card" style="box-shadow:none;">
+            <div class="pillar-icon">&#128062;</div>
+            <h3>Met de Border Collie</h3>
+            <p>Let op EU-paspoort + rabi&euml;s (DE/BE), voorjaarsvee in de wei, heupgordel met stokken en ruststand na de etappe.</p>
+          </div>
+        </div>
+        <ul class="bullet-list">
+          <li><strong>Voetveer Eijsden &ndash; Ternaaien (Dag 7):</strong> Vaart in het voorjaar niet altijd dagelijks en stopt bij hoog water. Check kort voor vertrek; met eigen vervoer is de brug snel geregeld.</li>
+          <li><strong>Boekingen flexibel houden:</strong> Boek de B&amp;B voor Dag 6 met gratis annuleren. Voor de tentnacht op Dag 5 kunnen spullen eventueel op de camping worden afgegeven.</li>
+          <li><strong>Meelopers briefen:</strong> Loopt er iemand mee? Spreek vooraf af dat <em>jij</em> altijd het tempo en de pauzes bepaalt.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
   <!-- TAB 2: KAART & HOOGTE -->
@@ -1065,7 +1295,7 @@
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="elevCard">
       <h2>Hoogteprofiel &amp; De Seven Summits</h2>
       <p class="muted">Verloop van de 101 km met de 7 toppen en het zwaartepunt van de hoogtemeters. De steilste kuitenbijters zitten rond Vaals, Gulpen en de Voerstreek (Dag 2, 3, 5 en 6).</p>
 
@@ -1147,15 +1377,19 @@
 
     <div class="card">
       <h2>Campings, Hondvriendelijke B&amp;B&rsquo;s &amp; Rustplaatsen</h2>
-      <p class="muted" style="margin-bottom:12px;">Geselecteerd op rust, ligging en hondenbeleid. Markeer favorieten als <strong>Shortlist</strong> of <strong>Geboekt</strong> (synchroniseert automatisch mee). Tip: meld de Border Collie bij hotels/B&amp;B&rsquo;s altijd vooraf.</p>
-      <div class="filter-bar" id="stayFilterBar" style="margin-bottom:8px;">
+      <p class="muted" style="margin-bottom:10px;">Geselecteerd op rust, ligging en hondenbeleid. Markeer favorieten als <strong>Shortlist</strong> of <strong>Geboekt</strong>. Tip: meld de Border Collie bij hotels/B&amp;B&rsquo;s altijd vooraf.</p>
+      <div class="filter-bar" id="stayFilterBar" style="margin-bottom:6px;">
         <button type="button" class="filter-btn active" data-stay-filter="all">Alles</button>
         <button type="button" class="filter-btn" data-stay-filter="camping">Campings (Tent)</button>
         <button type="button" class="filter-btn" data-stay-filter="bnb">B&amp;B &amp; Hotels</button>
         <button type="button" class="filter-btn" data-stay-filter="rust">Rust &amp; Horeca</button>
         <button type="button" class="filter-btn" data-stay-filter="saved">&#9733; Shortlist / Geboekt</button>
       </div>
-      <div class="stay-grid" id="stayCardsGrid"></div>
+      <div class="places-collapse-bar" id="placesCollapseBar">
+        <span id="placesSummaryText">20 plekken beschikbaar</span>
+        <button type="button" class="btn-secondary" id="togglePlacesBtn" style="padding:6px 12px;font-size:0.82rem;">Lijst openen</button>
+      </div>
+      <div class="stay-grid hidden-el" id="stayCardsGrid"></div>
     </div>
   </section>
 
@@ -1174,12 +1408,15 @@
       <h2>16-Weken Opbouwplan (Januari &ndash; April)</h2>
       <p class="muted">Vuistregel: maximaal 10% meer volume per week en elke 4e week een herstelweek (-30%). Train heuvels direct rond Puth, Sweikhuizen en het Stammenderbos.</p>
     </div>
-    <div class="filter-bar" id="phaseFilter">
-      <button type="button" class="filter-btn active" data-phase="all">Alle weken</button>
-      <button type="button" class="filter-btn" data-phase="1">Fase 1: Jan</button>
-      <button type="button" class="filter-btn" data-phase="2">Fase 2: Feb</button>
-      <button type="button" class="filter-btn" data-phase="3">Fase 3: Mrt</button>
-      <button type="button" class="filter-btn" data-phase="4">Fase 4: Apr</button>
+    <div class="filter-bar" id="phaseFilter" style="justify-content:space-between;align-items:center;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="filter-btn active" data-phase="all">Alle weken</button>
+        <button type="button" class="filter-btn" data-phase="1">Fase 1: Jan</button>
+        <button type="button" class="filter-btn" data-phase="2">Fase 2: Feb</button>
+        <button type="button" class="filter-btn" data-phase="3">Fase 3: Mrt</button>
+        <button type="button" class="filter-btn" data-phase="4">Fase 4: Apr</button>
+      </div>
+      <button type="button" class="footer-link" id="toggleAllWeeksBtn">Alles uitklappen</button>
     </div>
     <div id="weeksContainer"></div>
   </section>
@@ -1282,10 +1519,109 @@
 <footer class="site-footer">
   <span>Dutch Mountain Trail &bull; Persoonlijk plan 2027</span>
   <div class="footer-links">
+    <button type="button" class="footer-link" id="footerPrefsBtn">Weergave</button>
     <button type="button" class="footer-link" id="footerSyncBtn">Sync &amp; Back-up</button>
     <button type="button" class="footer-link" id="printBtn">Print / PDF</button>
   </div>
 </footer>
+
+<!-- WEERGAVE MODAL -->
+<div class="modal-backdrop" id="prefsModal" role="dialog" aria-modal="true" aria-labelledby="prefsModalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="prefsModalTitle" style="font-size:1.1rem;color:var(--primary-dark);">Weergave aanpassen</h2>
+      <button type="button" class="modal-close" id="closePrefsBtn" aria-label="Sluiten">&times;</button>
+    </div>
+
+    <p class="muted" style="margin-bottom:12px;">Zet onderdelen aan of uit zodat je alleen ziet wat je echt nodig hebt. Je voorkeuren worden automatisch gesynchroniseerd tussen telefoon en laptop.</p>
+
+    <div class="preset-row">
+      <button type="button" class="preset-btn" id="presetCompactBtn">
+        <strong>Rustig &amp; Compact</strong>
+        <span>Alleen Overzicht, Kaart, 7 Etappes &amp; Kladblok</span>
+      </button>
+      <button type="button" class="preset-btn" id="presetFullBtn">
+        <strong>Compleet</strong>
+        <span>Alle 6 tabbladen, tellers &amp; tips zichtbaar</span>
+      </button>
+    </div>
+
+    <div class="pref-group-title">Tabbladen</div>
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>Kaart &amp; Hoogte</strong>
+          <span>Interactieve routekaart, GPX, campings &amp; B&amp;B&rsquo;s</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="tab_kaart" /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>7-Daagse Route</strong>
+          <span>Etappes, vervoer, meelopers &amp; notities</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="tab_route" /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>16-Weken Opbouw</strong>
+          <span>Trainingsschema per fase en week</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="tab_training" /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>Herstel &amp; Pacing</strong>
+          <span>Ochtendcheck (stoplicht) &amp; 4 pacing-regels</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="tab_herstel" /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>Hond &amp; Paklijst</strong>
+          <span>Border Collie tips &amp; afvinkbare paklijst</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="tab_hond" /><span class="slider"></span></span>
+      </label>
+    </div>
+
+    <div class="pref-group-title">Losse onderdelen</div>
+    <div class="toggle-list">
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>Voortgangstellers (percentages)</strong>
+          <span>Tellers bovenaan Overzicht (uit = minder druk)</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="show_stats" /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>Vrij kladblok op Overzicht</strong>
+          <span>Eigen notitieblok voor losse idee&euml;n en nummers</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="show_notepad" /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>Handige tips op Overzicht</strong>
+          <span>Uitklapblok met aandachtspunten vooraf</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="show_tips" /><span class="slider"></span></span>
+      </label>
+      <label class="toggle-row">
+        <div class="toggle-row-text">
+          <strong>Hoogteprofiel op Kaart-tab</strong>
+          <span>Grafiek met de 7 toppen en hoogtemeters</span>
+        </div>
+        <span class="switch"><input type="checkbox" data-pref="show_elev" /><span class="slider"></span></span>
+      </label>
+    </div>
+
+    <div style="margin-top:16px;text-align:right;">
+      <button type="button" class="btn-primary" id="donePrefsBtn">Klaar</button>
+    </div>
+  </div>
+</div>
 
 <!-- SYNC MODAL -->
 <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
@@ -1739,10 +2075,39 @@
     { name: "Finish: Station Maastricht", lat: 50.8495, lng: 5.6910, info: "Eindpunt Dag 7 \u2014 101 km volbracht!" }
   ];
 
+  var PRESET_COMPACT = {
+    tab_kaart: true,
+    tab_route: true,
+    tab_training: false,
+    tab_herstel: false,
+    tab_hond: false,
+    show_stats: false,
+    show_notepad: true,
+    show_tips: false,
+    show_elev: true
+  };
+
+  var PRESET_FULL = {
+    tab_kaart: true,
+    tab_route: true,
+    tab_training: true,
+    tab_herstel: true,
+    tab_hond: true,
+    show_stats: true,
+    show_notepad: true,
+    show_tips: true,
+    show_elev: true
+  };
+
+  var PREF_KEYS = Object.keys(PRESET_COMPACT);
+
   var state = loadState();
   var syncCfg = loadSyncCfg();
   var currentPhase = "all";
   var currentStayFilter = "all";
+  var placesExpanded = false;
+  var openWeeks = {};
+  var allWeeksExpanded = false;
   var checkValues = { hr: 0, sleep: 0, energy: 0, mind: 0 };
   var syncTimer = null;
   var isSyncing = false;
@@ -1758,12 +2123,89 @@
       updatedAt: 0,
       stagesDone: {},
       stageNotes: {},
+      stageLogistics: {},
       sessionsDone: {},
       packChecked: {},
       customPack: [],
       checkLogs: [],
-      placeStatus: {}
+      placeStatus: {},
+      freeNotes: "",
+      uiPrefs: null
     };
+  }
+
+  function getPrefs() {
+    return Object.assign({}, PRESET_COMPACT, state.uiPrefs || {});
+  }
+
+  function applyUiPrefs() {
+    var prefs = getPrefs();
+    var hiddenCount = 0;
+    PREF_KEYS.forEach(function(k) {
+      if (!prefs[k]) hiddenCount++;
+    });
+
+    // Apply tab visibility
+    var activeTabBtn = document.querySelector(".tab-btn.active");
+    var activeTab = activeTabBtn ? activeTabBtn.getAttribute("data-tab") : "overzicht";
+
+    ["kaart", "route", "training", "herstel", "hond"].forEach(function(tabName) {
+      var visible = !!prefs["tab_" + tabName];
+      var btn = document.querySelector('.tab-btn[data-tab="' + tabName + '"]');
+      if (btn) btn.classList.toggle("hidden-el", !visible);
+      if (!visible && activeTab === tabName) {
+        switchTab("overzicht");
+      }
+    });
+
+    // Quick-action buttons pointing to tabs
+    document.querySelectorAll("[data-requires-tab]").forEach(function(el) {
+      var req = el.getAttribute("data-requires-tab");
+      el.classList.toggle("hidden-el", !prefs["tab_" + req]);
+    });
+
+    // Loose overview/map sections
+    var statsEl = document.getElementById("overviewStats");
+    if (statsEl) statsEl.classList.toggle("hidden-el", !prefs.show_stats);
+
+    // Within stats, hide cards for hidden tabs
+    var scStages = document.getElementById("statCardStages");
+    var scSess = document.getElementById("statCardSessions");
+    var scPack = document.getElementById("statCardPack");
+    if (scStages) scStages.classList.toggle("hidden-el", !prefs.tab_route);
+    if (scSess) scSess.classList.toggle("hidden-el", !prefs.tab_training);
+    if (scPack) scPack.classList.toggle("hidden-el", !prefs.tab_hond);
+
+    var notepadEl = document.getElementById("overviewNotepadCard");
+    if (notepadEl) notepadEl.classList.toggle("hidden-el", !prefs.show_notepad);
+
+    var tipsEl = document.getElementById("overviewTipsWrap");
+    if (tipsEl) tipsEl.classList.toggle("hidden-el", !prefs.show_tips);
+
+    var elevEl = document.getElementById("elevCard");
+    if (elevEl) elevEl.classList.toggle("hidden-el", !prefs.show_elev);
+
+    // Update footer button & quick button label
+    var footerBtn = document.getElementById("footerPrefsBtn");
+    if (footerBtn) {
+      footerBtn.textContent = hiddenCount > 0 ? "Weergave (" + hiddenCount + " verborgen)" : "Weergave";
+    }
+    var quickBtn = document.getElementById("quickPrefsBtn");
+    if (quickBtn) {
+      quickBtn.textContent = hiddenCount > 0 ? "Weergave (" + hiddenCount + " verborgen)" : "Weergave aanpassen";
+    }
+
+    // Update switches & preset highlight in modal
+    document.querySelectorAll('#prefsModal input[data-pref]').forEach(function(cb) {
+      var key = cb.getAttribute("data-pref");
+      cb.checked = !!prefs[key];
+    });
+    var isCompact = PREF_KEYS.every(function(k) { return !!prefs[k] === !!PRESET_COMPACT[k]; });
+    var isFull = PREF_KEYS.every(function(k) { return !!prefs[k] === !!PRESET_FULL[k]; });
+    var cBtn = document.getElementById("presetCompactBtn");
+    var fBtn = document.getElementById("presetFullBtn");
+    if (cBtn) cBtn.classList.toggle("active", isCompact);
+    if (fBtn) fBtn.classList.toggle("active", isFull);
   }
 
   function loadState() {
@@ -1955,7 +2397,25 @@
     document.getElementById("dmtMap").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  function updatePlacesCollapseUI() {
+    var grid = document.getElementById("stayCardsGrid");
+    var btn = document.getElementById("togglePlacesBtn");
+    var sum = document.getElementById("placesSummaryText");
+    state.placeStatus = state.placeStatus || {};
+    var savedCount = Object.keys(state.placeStatus).filter(function(k) { return !!state.placeStatus[k]; }).length;
+    var bookedCount = Object.keys(state.placeStatus).filter(function(k) { return state.placeStatus[k] === "booked"; }).length;
+
+    var info = PLACES.length + " plekken beschikbaar";
+    if (bookedCount > 0) info += " • " + bookedCount + " geboekt";
+    else if (savedCount > 0) info += " • " + savedCount + " op shortlist";
+    if (sum) sum.textContent = info;
+
+    if (grid) grid.classList.toggle("hidden-el", !placesExpanded);
+    if (btn) btn.textContent = placesExpanded ? "Lijst inklappen" : "Lijst openen";
+  }
+
   function renderStayCards() {
+    updatePlacesCollapseUI();
     var grid = document.getElementById("stayCardsGrid");
     grid.innerHTML = "";
     state.placeStatus = state.placeStatus || {};
@@ -2125,6 +2585,8 @@
   function renderStages() {
     var container = document.getElementById("stagesContainer");
     container.innerHTML = "";
+    state.stageLogistics = state.stageLogistics || {};
+
     STAGES.forEach(function(st) {
       var isDone = !!state.stagesDone[st.id];
       var card = document.createElement("div");
@@ -2132,6 +2594,23 @@
 
       var pillClass = st.badgeType === "accent" ? "pill accent" : (st.badgeType === "rest" ? "pill rest" : "pill");
       var noteVal = state.stageNotes[st.id] || "";
+      var logObj = state.stageLogistics[st.id] || { companion: "", transport: "" };
+
+      var extraMeta = "";
+      if (logObj.companion) extraMeta += '<span class="pill" style="background:#eef2f0;color:#2f4c40;">Meeloper: ' + logObj.companion.replace(/</g, "&lt;") + '</span>';
+      if (logObj.transport) extraMeta += '<span class="pill" style="background:#eef2f0;color:#2f4c40;">Vervoer ingevuld</span>';
+
+      var logisticsHtml = st.id === "d4" ? "" :
+        '<div class="stage-logistics">' +
+          '<div class="logistics-field">' +
+            '<label>Meeloper(s)</label>' +
+            '<input type="text" class="js-companion" placeholder="Solo, of naam meeloper..." />' +
+          '</div>' +
+          '<div class="logistics-field">' +
+            '<label>Vervoer (afzetten / ophalen)</label>' +
+            '<input type="text" class="js-transport" placeholder="Wie rijdt + afzet-/ophaalplek..." />' +
+          '</div>' +
+        '</div>';
 
       card.innerHTML =
         '<div class="stage-header">' +
@@ -2142,19 +2621,39 @@
               '<span>' + st.dist + '</span>' +
               '<span>&bull; ' + st.time + '</span>' +
               '<span class="' + pillClass + '">' + st.stay + '</span>' +
+              '<span class="js-extra-meta" style="display:contents;">' + extraMeta + '</span>' +
             '</div>' +
           '</div>' +
           '<span class="stage-chevron">&#9660;</span>' +
         '</div>' +
         '<div class="stage-body">' +
           '<p>' + st.desc + '</p>' +
-          '<textarea class="stage-note" placeholder="Eigen notitie (bijv. hoe het ging, hartslag, meeloper, camping)..."></textarea>' +
+          logisticsHtml +
+          '<textarea class="stage-note" placeholder="Eigen notitie (bijv. hoe het ging, hartslag, camping/B&amp;B)..."></textarea>' +
         '</div>';
 
       var cb = card.querySelector(".stage-check");
       var head = card.querySelector(".stage-header");
       var ta = card.querySelector(".stage-note");
+      var compInp = card.querySelector(".js-companion");
+      var transInp = card.querySelector(".js-transport");
+      var extraMetaEl = card.querySelector(".js-extra-meta");
+
       ta.value = noteVal;
+      if (compInp) compInp.value = logObj.companion || "";
+      if (transInp) transInp.value = logObj.transport || "";
+
+      function updateLogisticsPills() {
+        var obj = state.stageLogistics[st.id] || {};
+        var htmlStr = "";
+        if (obj.companion && obj.companion.trim()) {
+          htmlStr += '<span class="pill" style="background:#eef2f0;color:#2f4c40;">Meeloper: ' + obj.companion.trim().replace(/</g, "&lt;") + '</span>';
+        }
+        if (obj.transport && obj.transport.trim()) {
+          htmlStr += '<span class="pill" style="background:#eef2f0;color:#2f4c40;">Vervoer ingevuld</span>';
+        }
+        if (extraMetaEl) extraMetaEl.innerHTML = htmlStr;
+      }
 
       cb.addEventListener("click", function(e) {
         e.stopPropagation();
@@ -2167,6 +2666,24 @@
         card.classList.toggle("open");
       });
 
+      if (compInp) {
+        compInp.addEventListener("input", function() {
+          state.stageLogistics[st.id] = state.stageLogistics[st.id] || { companion: "", transport: "" };
+          state.stageLogistics[st.id].companion = compInp.value;
+          updateLogisticsPills();
+          saveState(true);
+        });
+      }
+
+      if (transInp) {
+        transInp.addEventListener("input", function() {
+          state.stageLogistics[st.id] = state.stageLogistics[st.id] || { companion: "", transport: "" };
+          state.stageLogistics[st.id].transport = transInp.value;
+          updateLogisticsPills();
+          saveState(true);
+        });
+      }
+
       ta.addEventListener("input", function() {
         state.stageNotes[st.id] = ta.value;
         saveState(true);
@@ -2176,25 +2693,58 @@
     });
   }
 
+  function ensureDefaultOpenWeek() {
+    if (Object.keys(openWeeks).length > 0) return;
+    for (var i = 0; i < WEEKS.length; i++) {
+      var wk = WEEKS[i];
+      var allDone = wk.sessions.every(function(_, idx) { return !!state.sessionsDone["w" + wk.w + "_s" + idx]; });
+      if (!allDone) {
+        openWeeks[wk.w] = true;
+        return;
+      }
+    }
+    openWeeks[1] = true;
+  }
+
   function renderWeeks() {
+    ensureDefaultOpenWeek();
     var container = document.getElementById("weeksContainer");
     container.innerHTML = "";
     WEEKS.forEach(function(wk) {
       if (currentPhase !== "all" && String(wk.phase) !== String(currentPhase)) return;
 
+      var doneCount = 0;
+      wk.sessions.forEach(function(_, idx) {
+        if (state.sessionsDone["w" + wk.w + "_s" + idx]) doneCount++;
+      });
+
+      var isOpen = allWeeksExpanded || !!openWeeks[wk.w];
       var card = document.createElement("div");
-      card.className = "week-card" + (wk.type === "recovery" ? " recovery" : (wk.type === "highlight" ? " highlight" : ""));
+      card.className = "week-card" +
+        (wk.type === "recovery" ? " recovery" : (wk.type === "highlight" ? " highlight" : "")) +
+        (isOpen ? " open" : "");
 
       var badge = wk.type === "recovery"
-        ? '<span class="pill rest">Herstelweek</span>'
-        : (wk.type === "highlight" ? '<span class="pill accent">Mijlpaal</span>' : '<span class="pill">Fase ' + wk.phase + '</span>');
+        ? '<span class="pill rest">Herstel</span>'
+        : (wk.type === "highlight" ? '<span class="pill accent">Mijlpaal</span>' : '');
 
       card.innerHTML =
-        '<div class="week-top">' +
+        '<div class="week-header">' +
           '<div class="week-title">' + wk.label + ' &mdash; ' + wk.focus + '</div>' +
-          badge +
+          '<div class="week-header-right">' +
+            badge +
+            '<span class="week-count js-wk-count">' + doneCount + '/' + wk.sessions.length + '</span>' +
+            '<span class="week-chevron">&#9660;</span>' +
+          '</div>' +
         '</div>' +
-        '<div class="session-list"></div>';
+        '<div class="week-body"><div class="session-list"></div></div>';
+
+      var header = card.querySelector(".week-header");
+      var countEl = card.querySelector(".js-wk-count");
+      header.addEventListener("click", function() {
+        var nowOpen = card.classList.toggle("open");
+        openWeeks[wk.w] = nowOpen;
+      });
 
       var list = card.querySelector(".session-list");
       wk.sessions.forEach(function(sText, idx) {
@@ -2207,6 +2757,9 @@
         input.addEventListener("change", function() {
           state.sessionsDone[key] = input.checked;
           lbl.classList.toggle("checked", input.checked);
+          var c = 0;
+          wk.sessions.forEach(function(_, j) { if (state.sessionsDone["w" + wk.w + "_s" + j]) c++; });
+          countEl.textContent = c + "/" + wk.sessions.length;
           saveState(true);
         });
         list.appendChild(lbl);
@@ -2355,13 +2908,22 @@
     document.getElementById("barPack").style.width = pPct + "%";
   }
 
+  function renderFreeNotes() {
+    var el = document.getElementById("freeNotesInput");
+    if (el && el.value !== (state.freeNotes || "")) {
+      el.value = state.freeNotes || "";
+    }
+  }
+
   function renderAll() {
     renderStages();
     renderWeeks();
     renderPack();
     renderCheckLogs();
     renderStayCards();
+    renderFreeNotes();
     updateStats();
+    applyUiPrefs();
   }
 
   /* ---------- GITHUB GIST SYNC ---------- */
@@ -2559,14 +3121,74 @@
     }
   });
 
-  // Stay / Places filter buttons
+  // Stay / Places filter buttons + collapse toggle
   var stayFilterBtns = document.querySelectorAll("#stayFilterBar .filter-btn");
   stayFilterBtns.forEach(function(btn) {
     btn.addEventListener("click", function() {
       currentStayFilter = btn.getAttribute("data-stay-filter");
+      placesExpanded = true;
       stayFilterBtns.forEach(function(b) { b.classList.remove("active"); });
       btn.classList.add("active");
       renderStayCards();
+    });
+  });
+
+  document.getElementById("togglePlacesBtn").addEventListener("click", function() {
+    placesExpanded = !placesExpanded;
+    updatePlacesCollapseUI();
+  });
+
+  document.getElementById("toggleAllWeeksBtn").addEventListener("click", function() {
+    allWeeksExpanded = !allWeeksExpanded;
+    if (!allWeeksExpanded) openWeeks = {};
+    this.textContent = allWeeksExpanded ? "Alles inklappen" : "Alles uitklappen";
+    renderWeeks();
+  });
+
+  // Free notepad
+  document.getElementById("freeNotesInput").addEventListener("input", function(e) {
+    state.freeNotes = e.target.value;
+    saveState(true);
+  });
+
+  // Weergave / Preferences modal
+  var prefsModal = document.getElementById("prefsModal");
+  function openPrefsModal() {
+    applyUiPrefs();
+    prefsModal.classList.add("open");
+  }
+  function closePrefsModal() {
+    prefsModal.classList.remove("open");
+  }
+  document.getElementById("footerPrefsBtn").addEventListener("click", openPrefsModal);
+  document.getElementById("quickPrefsBtn").addEventListener("click", openPrefsModal);
+  document.getElementById("closePrefsBtn").addEventListener("click", closePrefsModal);
+  document.getElementById("donePrefsBtn").addEventListener("click", closePrefsModal);
+  prefsModal.addEventListener("click", function(e) {
+    if (e.target === prefsModal) closePrefsModal();
+  });
+
+  document.getElementById("presetCompactBtn").addEventListener("click", function() {
+    state.uiPrefs = Object.assign({}, PRESET_COMPACT);
+    applyUiPrefs();
+    saveState(true);
+    showToast("Weergave: Rustig & Compact");
+  });
+
+  document.getElementById("presetFullBtn").addEventListener("click", function() {
+    state.uiPrefs = Object.assign({}, PRESET_FULL);
+    applyUiPrefs();
+    saveState(true);
+    showToast("Weergave: Compleet");
+  });
+
+  document.querySelectorAll('#prefsModal input[data-pref]').forEach(function(cb) {
+    cb.addEventListener("change", function() {
+      var key = cb.getAttribute("data-pref");
+      state.uiPrefs = Object.assign({}, getPrefs());
+      state.uiPrefs[key] = cb.checked;
+      applyUiPrefs();
+      saveState(true);
     });
   });
 
