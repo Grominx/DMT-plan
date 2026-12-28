@@ -6,25 +6,28 @@
   <title>Dutch Mountain Trail — Persoonlijk Plan 2027</title>
   <style>
     :root {
-      --bg: #f6f5f0;
+      --bg: #f5f3ec;
       --surface: #ffffff;
-      --surface-soft: #eff3f0;
-      --primary: #2f5d4e;
-      --primary-light: #3f7664;
-      --primary-pale: #e4efe9;
-      --accent: #c97b36;
-      --accent-pale: #fdf3e7;
-      --text: #1e2a25;
-      --muted: #5a6b63;
-      --border: #dce3de;
-      --green: #257a4a;
+      --surface-soft: #f0f3f0;
+      --primary: #2d5a4b;
+      --primary-dark: #1f4035;
+      --primary-light: #3e7462;
+      --primary-pale: #e3eee9;
+      --accent: #c57834;
+      --accent-pale: #fcf1e3;
+      --text: #1c2823;
+      --muted: #5a6a63;
+      --border: #dfe5e0;
+      --green: #247848;
       --green-bg: #e7f6ed;
-      --orange: #b86814;
-      --orange-bg: #fef4e6;
+      --orange: #b56614;
+      --orange-bg: #fef3e4;
       --red: #b5352c;
       --red-bg: #fdecec;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(30, 42, 37, 0.06);
+      --blue: #2b509c;
+      --blue-bg: #e9effc;
+      --radius: 16px;
+      --shadow: 0 3px 14px rgba(28, 40, 35, 0.06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,72 +36,102 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 48px;
+      line-height: 1.58;
+      padding-bottom: 36px;
       -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background: linear-gradient(135deg, #214237 0%, #346656 100%);
+    /* SFEERVOLLE HERO (niet sticky, blijft rustig bovenaan) */
+    .hero {
+      position: relative;
+      background: linear-gradient(145deg, #1d3c32 0%, #2f5e4e 58%, #3c705e 100%);
       color: #fff;
-      padding: 20px 16px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.14);
+      padding: 28px 18px 34px;
+      overflow: hidden;
     }
-
-    .header-inner {
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+    }
+    .hero-inner {
+      position: relative;
       max-width: 920px;
       margin: 0 auto;
+    }
+    .hero-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
-      flex-wrap: wrap;
     }
-
-    .brand h1 {
-      font-size: 1.2rem;
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #cfe4db;
+      margin-bottom: 6px;
     }
-    .brand p {
-      font-size: 0.82rem;
-      opacity: 0.86;
-      margin-top: 2px;
+    .hero h1 {
+      font-size: clamp(1.55rem, 4.2vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
     }
-
-    .header-actions {
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 0.96rem;
+      color: rgba(255,255,255,0.88);
+      max-width: 600px;
+    }
+    .hero-badges {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
+      margin-top: 16px;
+    }
+    .hero-badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #f4faf7;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
     }
 
-    .btn-sync, .btn-print {
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      padding: 7px 12px;
+    /* DISCRETE SYNC-STATUS RECHTSBOVEN */
+    .sync-pill-subtle {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: rgba(255,255,255,0.82);
+      padding: 5px 9px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.15s;
+      transition: background 0.15s, color 0.15s;
+      flex-shrink: 0;
     }
-    .btn-sync:hover, .btn-print:hover { background: rgba(255,255,255,0.24); }
-
+    .sync-pill-subtle:hover {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
     .sync-dot {
-      width: 9px;
-      height: 9px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #cbd5d0;
       display: inline-block;
     }
-    .sync-dot.synced { background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,0.25); }
+    .sync-dot.synced { background: #4ade80; box-shadow: 0 0 0 2px rgba(74,222,128,0.25); }
     .sync-dot.syncing { background: #60a5fa; animation: pulse 1s infinite; }
     .sync-dot.error { background: #f87171; }
     .sync-dot.local { background: #fbbf24; }
@@ -108,20 +141,24 @@
       50% { opacity: 0.35; }
     }
 
+    /* SCHONE STICKY NAVIGATIE */
     nav.tabs {
-      background: var(--surface);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
-      top: 72px;
+      top: 0;
       z-index: 40;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
     .tabs-inner {
       max-width: 920px;
       margin: 0 auto;
       display: flex;
-      padding: 0 8px;
+      padding: 0 10px;
+      gap: 4px;
     }
     .tab-btn {
       flex: 0 0 auto;
@@ -144,25 +181,27 @@
 
     main {
       max-width: 920px;
-      margin: 20px auto 0;
+      margin: 22px auto 0;
       padding: 0 14px;
     }
 
     .panel { display: none; }
-    .panel.active { display: block; }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
     .card h2 {
-      font-size: 1.12rem;
-      color: var(--primary);
+      font-size: 1.15rem;
+      color: var(--primary-dark);
       margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
     .card h3 {
       font-size: 0.98rem;
@@ -171,24 +210,35 @@
     }
     .muted { color: var(--muted); font-size: 0.9rem; }
 
+    /* OVERZICHT DASHBOARD */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
       margin-bottom: 16px;
     }
-    @media (max-width: 600px) {
+    @media (max-width: 620px) {
       .stats-grid { grid-template-columns: 1fr; }
     }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
     }
-    .stat-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
-    .stat-value { font-size: 1.45rem; font-weight: 700; color: var(--primary); margin: 4px 0 8px; }
+    .stat-card:hover { transform: translateY(-2px); border-color: #b7ccc1; }
+    .stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-pct { font-size: 0.8rem; font-weight: 700; color: var(--primary); }
+    .stat-value { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); margin: 2px 0 10px; }
     .progress-bar {
       height: 8px;
       background: var(--surface-soft);
@@ -197,9 +247,80 @@
     }
     .progress-fill {
       height: 100%;
-      background: var(--primary-light);
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
       width: 0%;
-      transition: width 0.25s ease;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* VISUELE ROUTEBALK OP OVERZICHT */
+    .route-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    @media (max-width: 680px) {
+      .route-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+    .strip-step {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .strip-step.rest { background: var(--blue-bg); border-color: #cddbf7; }
+    .strip-step.camp { background: var(--accent-pale); border-color: #f0d4b3; }
+    .strip-step .step-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .strip-step.rest .step-tag { color: var(--blue); }
+    .strip-step.camp .step-tag { color: #9a5518; }
+    .strip-step strong { display: block; font-size: 0.9rem; margin-bottom: 3px; }
+    .strip-step span { font-size: 0.8rem; color: var(--muted); display: block; line-height: 1.35; }
+
+    /* KERNPIJLERS GRID */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+    }
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .pillar-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-pale);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    .pillar-card h3 { font-size: 0.96rem; color: var(--primary-dark); margin-bottom: 5px; }
+    .pillar-card p { font-size: 0.87rem; color: var(--muted); }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
     }
 
     .pill {
@@ -212,7 +333,7 @@
       color: var(--primary);
     }
     .pill.accent { background: var(--accent-pale); color: #9a5518; }
-    .pill.rest { background: #e8eefc; color: #2b4c9b; }
+    .pill.rest { background: var(--blue-bg); color: var(--blue); }
     .pill.warn { background: var(--red-bg); color: var(--red); }
 
     .bullet-list {
@@ -221,19 +342,19 @@
     }
     .bullet-list li {
       margin-bottom: 7px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
     }
 
     .alert-box {
       background: var(--accent-pale);
       border-left: 4px solid var(--accent);
       padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      margin-top: 12px;
+      border-radius: 10px;
+      font-size: 0.89rem;
+      margin-top: 14px;
     }
 
-    /* Route stages */
+    /* ROUTE STAGES */
     .stage-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -247,7 +368,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 16px;
+      padding: 15px 16px;
       cursor: pointer;
       user-select: none;
     }
@@ -263,16 +384,15 @@
     .stage-card.done .stage-title { text-decoration: line-through; color: var(--muted); }
     .stage-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 0.8rem; color: var(--muted); align-items: center; }
     .stage-chevron {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--muted);
       transition: transform 0.2s;
     }
     .stage-card.open .stage-chevron { transform: rotate(180deg); }
     .stage-body {
       display: none;
-      padding: 0 16px 16px;
+      padding: 12px 16px 16px;
       border-top: 1px solid var(--border);
-      padding-top: 12px;
       font-size: 0.92rem;
     }
     .stage-card.open .stage-body { display: block; }
@@ -281,15 +401,15 @@
       margin-top: 10px;
       padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       font-family: inherit;
       font-size: 0.88rem;
       resize: vertical;
-      min-height: 54px;
+      min-height: 56px;
       background: #fafaf8;
     }
 
-    /* Training plan */
+    /* TRAINING PLAN */
     .filter-bar {
       display: flex;
       gap: 8px;
@@ -299,7 +419,7 @@
     .filter-btn {
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 0.83rem;
       font-weight: 600;
@@ -315,7 +435,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 16px;
+      padding: 15px 16px;
       margin-bottom: 12px;
       box-shadow: var(--shadow);
     }
@@ -335,8 +455,8 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 8px 10px;
-      border-radius: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
       background: var(--surface-soft);
       cursor: pointer;
       font-size: 0.89rem;
@@ -344,7 +464,7 @@
     .session-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--primary); flex-shrink: 0; }
     .session-item.checked span { text-decoration: line-through; color: var(--muted); }
 
-    /* Morning check */
+    /* MORNING CHECK */
     .check-group { margin-bottom: 14px; }
     .check-group label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
     .radio-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -353,7 +473,7 @@
       border: 1px solid var(--border);
       background: var(--surface-soft);
       padding: 9px 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--text);
@@ -381,7 +501,7 @@
       border: none;
       padding: 10px 16px;
       border-radius: 10px;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -392,17 +512,18 @@
       border: 1px solid var(--border);
       padding: 9px 14px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
+    .btn-secondary:hover { background: #e5ebe6; }
     .btn-danger {
       background: var(--red-bg);
       color: var(--red);
       border: 1px solid #f0b1ac;
       padding: 9px 14px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -412,28 +533,28 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 10px;
+      padding: 8px 11px;
       background: var(--surface-soft);
-      border-radius: 8px;
+      border-radius: 9px;
       font-size: 0.85rem;
       gap: 8px;
     }
 
-    /* Packing list */
+    /* PACKING LIST */
     .pack-cat { margin-bottom: 18px; }
     .pack-cat h3 {
       font-size: 0.95rem;
-      color: var(--primary);
+      color: var(--primary-dark);
       margin-bottom: 8px;
-      padding-bottom: 4px;
+      padding-bottom: 5px;
       border-bottom: 1px solid var(--border);
     }
     .pack-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 4px;
-      border-bottom: 1px dashed #ebeef0;
+      padding: 8px 4px;
+      border-bottom: 1px dashed #e6ebe7;
       font-size: 0.92rem;
     }
     .pack-item input { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
@@ -464,7 +585,39 @@
     }
     .add-item-form input { flex: 1; min-width: 180px; }
 
-    /* Modal */
+    /* RUSTIGE FOOTER VOOR TOOLS */
+    footer.site-footer {
+      max-width: 920px;
+      margin: 28px auto 0;
+      padding: 16px 14px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .footer-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 2px 0;
+    }
+    .footer-link:hover { color: var(--primary); }
+
+    /* MODAL */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -529,11 +682,11 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #1e2a25;
+      background: #1c2823;
       color: #fff;
       padding: 10px 16px;
       border-radius: 999px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
@@ -543,28 +696,39 @@
     .toast.show { opacity: 1; }
 
     @media print {
-      header, nav.tabs, .btn-sync, .btn-print, .add-item-form, .filter-bar, .modal-backdrop, .toast { display: none !important; }
+      nav.tabs, .sync-pill-subtle, .quick-actions, .add-item-form, .filter-bar, footer.site-footer, .modal-backdrop, .toast { display: none !important; }
+      .hero { background: #2d5a4b !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .panel { display: block !important; page-break-after: always; }
       .stage-body { display: block !important; }
       body { background: #fff; }
-      .card, .stage-card, .week-card { box-shadow: none; break-inside: avoid; }
+      .card, .stage-card, .week-card, .stat-card, .pillar-card { box-shadow: none; break-inside: avoid; }
     }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>Dutch Mountain Trail 2027</h1>
-      <p>101 km &bull; Herstelvriendelijk plan vanuit Puth &bull; Met Border Collie</p>
-    </div>
-    <div class="header-actions">
-      <button type="button" class="btn-sync" id="openSyncBtn" title="Synchronisatie instellen">
+<header class="hero">
+  <svg class="hero-bg" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,260 L180,150 L340,220 L560,95 L790,210 L980,115 L1200,200 L1200,320 L0,320 Z" fill="#ffffff"/>
+    <path d="M0,290 L240,195 L430,255 L680,145 L910,245 L1080,175 L1200,240 L1200,320 L0,320 Z" fill="#ffffff" opacity="0.5"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div>
+        <span class="hero-kicker">Persoonlijk Draaiboek &bull; Voorjaar 2027</span>
+        <h1>Dutch Mountain Trail</h1>
+        <p class="hero-sub">101 kilometer en 7 toppen door Zuid-Limburg &mdash; slim opgebouwd voor duurzaam herstel, vanuit Puth en samen met de Border Collie.</p>
+      </div>
+      <button type="button" class="sync-pill-subtle" id="openSyncBtn" title="Synchronisatie-instellingen">
         <span class="sync-dot local" id="syncDot"></span>
-        <span id="syncLabel">Alleen lokaal</span>
+        <span id="syncLabel">Lokaal</span>
       </button>
-      <button type="button" class="btn-print" id="printBtn">Print / PDF</button>
+    </div>
+    <div class="hero-badges">
+      <span class="hero-badge">101 km &bull; 1.550+ hm</span>
+      <span class="hero-badge">6 wandeldagen + 1 rustdag</span>
+      <span class="hero-badge">Hybride vanuit Puth</span>
+      <span class="hero-badge">Tent + B&amp;B</span>
     </div>
   </div>
 </header>
@@ -583,35 +747,91 @@
   <!-- TAB 1: OVERZICHT -->
   <section id="tab-overzicht" class="panel active">
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">Etappes afgerond</div>
+      <div class="stat-card" data-jump="route">
+        <div class="stat-top">
+          <span class="stat-label">Etappes</span>
+          <span class="stat-pct" id="pctStages">0%</span>
+        </div>
         <div class="stat-value" id="statStages">0 / 7</div>
         <div class="progress-bar"><div class="progress-fill" id="barStages"></div></div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Trainingssessies</div>
+      <div class="stat-card" data-jump="training">
+        <div class="stat-top">
+          <span class="stat-label">Training</span>
+          <span class="stat-pct" id="pctSessions">0%</span>
+        </div>
         <div class="stat-value" id="statSessions">0 / 48</div>
         <div class="progress-bar"><div class="progress-fill" id="barSessions"></div></div>
       </div>
-      <div class="stat-card">
-        <div class="stat-label">Paklijst gereed</div>
+      <div class="stat-card" data-jump="hond">
+        <div class="stat-top">
+          <span class="stat-label">Paklijst</span>
+          <span class="stat-pct" id="pctPack">0%</span>
+        </div>
         <div class="stat-value" id="statPack">0 / 0</div>
         <div class="progress-bar"><div class="progress-fill" id="barPack"></div></div>
       </div>
     </div>
 
     <div class="card">
-      <h2>De slimste strategie: hybride punt-naar-punt</h2>
-      <p class="muted">Met ruime bergwandelervaring, een fitte Border Collie van 2,5 jaar en Puth als thuisbasis ligt er een ijzersterke basis. De focus ligt niet op harder trainen, maar op het veilig opbouwen van meerdaagse stapeling zonder terugval.</p>
-      <ul class="bullet-list">
-        <li><strong>Dagen 1 t/m 3 (Eygelshoven &ndash; Gulpen):</strong> Slapen in eigen bed in Puth. Alleen lopen met een lichte dagrugzak (4&ndash;5 kg) en maximale vrijheid om te schuiven als het herstel daarom vraagt.</li>
-        <li><strong>Dag 4 (Halverwege):</strong> Vaste, niet-onderhandelbare rustdag thuis. Zo krijgt het lichaam 36 uur om de eerste helft echt te verwerken.</li>
-        <li><strong>Dagen 5 t/m 7 (Gulpen &ndash; Maastricht):</strong> Het echte tochtgevoel door het Heuvelland en de Voerstreek, met <strong>1 nacht in de tent</strong> en <strong>1 nacht in een hondvriendelijke B&amp;B</strong>.</li>
-        <li><strong>Valkuil voor ervaren wandelaars:</strong> Het hoofd kan vaak al verder dan het herstelvermogen. Bewust onder je kunnen lopen is hier de echte kracht.</li>
-      </ul>
-      <div class="alert-box">
-        <strong>Check vooraf:</strong> Het voetveer over de Maas bij <strong>Eijsden &ndash; Ternaaien</strong> vaart in het voorjaar niet altijd dagelijks en stopt bij hoog water. Controleer de vaartijden kort voor Dag 7; met vervoer is een korte omweg via de brug zo opgelost.
+      <h2>De tocht in &eacute;&eacute;n oogopslag</h2>
+      <p class="muted">Door thuis slapen in Puth slim te combineren met een kort kampeer- en B&amp;B-blok in de Voerstreek, behoud je maximale herstelruimte in de eerste helft &eacute;n het echte langeafstandsgevoel in de tweede helft.</p>
+
+      <div class="route-strip">
+        <div class="strip-step">
+          <div class="step-tag">Dag 1 &ndash; 3</div>
+          <strong>Eygelshoven &rarr; Gulpen</strong>
+          <span>Ca. 16&ndash;19 km/dag &bull; Lichte dagrugzak &bull; Slapen in Puth</span>
+        </div>
+        <div class="strip-step rest">
+          <div class="step-tag">Dag 4</div>
+          <strong>Vaste Rustdag</strong>
+          <span>36 uur echt herstel thuis &bull; Flexibel uit te breiden</span>
+        </div>
+        <div class="strip-step camp">
+          <div class="step-tag">Dag 5 &ndash; 6</div>
+          <strong>Gulpen &rarr; Voerstreek</strong>
+          <span>1 nacht tent (Epen/Teuven) &bull; 1 nacht hondvriendelijke B&amp;B</span>
+        </div>
+        <div class="strip-step">
+          <div class="step-tag">Dag 7</div>
+          <strong>Eijsden &rarr; Maastricht</strong>
+          <span>Over de Maas &amp; Sint-Pietersberg naar de finish!</span>
+        </div>
       </div>
+
+      <div class="quick-actions">
+        <button type="button" class="btn-primary" data-jump="herstel">Ochtendcheck invullen</button>
+        <button type="button" class="btn-secondary" data-jump="route">Bekijk alle 7 etappes</button>
+        <button type="button" class="btn-secondary" data-jump="training">Naar 16-weken schema</button>
+      </div>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="pillar-icon">&#9968;</div>
+        <h3>Slim onder je kunnen</h3>
+        <p>Je hebt de bergervaring en spullen al. De winst zit nu in rustig klimmen op hartslag en het voorkomen van meerdaagse stapeling.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">&#9829;</div>
+        <h3>Ochtendcheck &amp; Plan B</h3>
+        <p>Elke ochtend checken we rusthartslag, slaap en energie. Bij oranje of rood kort je zonder schuldgevoel in of pak je een extra dag in Puth.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-icon">&#128062;</div>
+        <h3>Samen met de Border Collie</h3>
+        <p>Fitte hond van 2,5 jaar: let op EU-paspoort + rabi&euml;s (DE/BE), voorjaarsvee in de wei, handsfree heupgordel met stokken en ruststand na de etappe.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Belangrijk om vooraf te checken</h2>
+      <ul class="bullet-list">
+        <li><strong>Voetveer Eijsden &ndash; Ternaaien (Dag 7):</strong> Vaart in het voorjaar niet altijd dagelijks en stopt bij hoog water. Check de vaartijden kort voor vertrek; met eigen vervoer is de brug bij Vis&eacute; of Maastricht snel geregeld.</li>
+        <li><strong>Boekingen flexibel houden:</strong> Boek de B&amp;B voor Dag 6 met gratis annuleren. Voor de tentnacht op Dag 5 kun je kampeerspullen eventueel op de camping laten afgeven.</li>
+        <li><strong>Meelopers briefen:</strong> Loopt er iemand mee op een etappe? Spreek vooraf af dat <em>jij</em> altijd het tempo en de pauzes bepaalt.</li>
+      </ul>
     </div>
   </section>
 
@@ -698,7 +918,7 @@
       <h2>4 Gouden Pacing-regels</h2>
       <ul class="bullet-list">
         <li><strong>Horloge als begrenzer:</strong> Laat gemiddelde snelheid los. Blijf vlak in praattempo (Zone 2). Schiet de hartslag bergop omhoog? Direct terugschakelen naar kleine pasjes en gerust halverwege een klim 60 seconden stilstaan.</li>
-        <li><strong>Meelopers briefen:</strong> Spreek vooraf af dat <em>zij</em> het tempo bepaalt. Gezellig kletsen terwijl iemand net te stevig doorstapt is de snelste manier om ongemerkt over je grens te gaan.</li>
+        <li><strong>Meelopers briefen:</strong> Spreek vooraf af dat <em>jij</em> het tempo bepaalt. Gezellig kletsen terwijl iemand net te stevig doorstapt is de snelste manier om ongemerkt over je grens te gaan.</li>
         <li><strong>Vooruit eten en drinken:</strong> Elke 60&ndash;90 minuten iets eten (ook zonder honger) en direct na aankomst eiwitten + koolhydraten aanvullen versnelt het herstel voor de volgende dag.</li>
         <li><strong>Plan B zonder schuldgevoel:</strong> Bij oranje/rode signalen: inkorten naar 10&ndash;12 km (eerder ophalen) of een extra rustdag in Puth. Gezond en trots in Maastricht aankomen is het enige doel.</li>
       </ul>
@@ -735,11 +955,19 @@
   </section>
 </main>
 
+<footer class="site-footer">
+  <span>Dutch Mountain Trail &bull; Persoonlijk plan 2027</span>
+  <div class="footer-links">
+    <button type="button" class="footer-link" id="footerSyncBtn">Sync &amp; Back-up</button>
+    <button type="button" class="footer-link" id="printBtn">Print / PDF</button>
+  </div>
+</footer>
+
 <!-- SYNC MODAL -->
 <div class="modal-backdrop" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
   <div class="modal">
     <div class="modal-head">
-      <h2 id="syncModalTitle" style="font-size:1.1rem;color:var(--primary);">GitHub Gist Synchronisatie</h2>
+      <h2 id="syncModalTitle" style="font-size:1.1rem;color:var(--primary-dark);">GitHub Gist Synchronisatie</h2>
       <button type="button" class="modal-close" id="closeSyncBtn" aria-label="Sluiten">&times;</button>
     </div>
 
@@ -1005,6 +1233,17 @@
     return s;
   }
 
+  function switchTab(target) {
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    tabBtns.forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-tab") === target);
+    });
+    document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
+    var panel = document.getElementById("tab-" + target);
+    if (panel) panel.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   /* ---------- RENDERING ---------- */
   function renderStages() {
     var container = document.getElementById("stagesContainer");
@@ -1213,8 +1452,10 @@
 
   function updateStats() {
     var sDone = STAGES.filter(function(st) { return !!state.stagesDone[st.id]; }).length;
+    var sPct = Math.round((sDone / STAGES.length) * 100);
     document.getElementById("statStages").textContent = sDone + " / " + STAGES.length;
-    document.getElementById("barStages").style.width = Math.round((sDone / STAGES.length) * 100) + "%";
+    document.getElementById("pctStages").textContent = sPct + "%";
+    document.getElementById("barStages").style.width = sPct + "%";
 
     var totalSess = 0;
     var doneSess = 0;
@@ -1224,13 +1465,17 @@
         if (state.sessionsDone["w" + wk.w + "_s" + idx]) doneSess++;
       });
     });
+    var sessPct = Math.round((doneSess / totalSess) * 100);
     document.getElementById("statSessions").textContent = doneSess + " / " + totalSess;
-    document.getElementById("barSessions").style.width = Math.round((doneSess / totalSess) * 100) + "%";
+    document.getElementById("pctSessions").textContent = sessPct + "%";
+    document.getElementById("barSessions").style.width = sessPct + "%";
 
     var allPack = DEFAULT_PACK.concat(state.customPack || []);
     var pDone = allPack.filter(function(i) { return !!state.packChecked[i.id]; }).length;
+    var pPct = allPack.length ? Math.round((pDone / allPack.length) * 100) : 0;
     document.getElementById("statPack").textContent = pDone + " / " + allPack.length;
-    document.getElementById("barPack").style.width = (allPack.length ? Math.round((pDone / allPack.length) * 100) : 0) + "%";
+    document.getElementById("pctPack").textContent = pPct + "%";
+    document.getElementById("barPack").style.width = pPct + "%";
   }
 
   function renderAll() {
@@ -1257,6 +1502,12 @@
     document.getElementById("shareLinkSection").style.display = connected ? "block" : "none";
   }
 
+  function openSyncModal() {
+    updateSyncModalUI();
+    document.getElementById("syncMsg").className = "sync-msg";
+    document.getElementById("syncModal").classList.add("open");
+  }
+
   function schedulePush() {
     clearTimeout(syncTimer);
     setSyncIndicator("syncing", "Opslaan...");
@@ -1268,12 +1519,12 @@
   function pullFromGist(silent) {
     if (!syncCfg.gistId || !syncCfg.token) return Promise.resolve(false);
     if (!navigator.onLine) {
-      setSyncIndicator("local", "Offline (lokaal)");
+      setSyncIndicator("local", "Offline");
       return Promise.resolve(false);
     }
     if (isSyncing) return Promise.resolve(false);
     isSyncing = true;
-    setSyncIndicator("syncing", "Ophalen...");
+    setSyncIndicator("syncing", "Sync...");
 
     return fetch("https://api.github.com/gists/" + encodeURIComponent(syncCfg.gistId), {
       method: "GET",
@@ -1308,13 +1559,13 @@
         state = Object.assign(defaultState(), remoteState);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         renderAll();
-        setSyncIndicator("synced", "Gesynchroniseerd");
+        setSyncIndicator("synced", "Sync aan");
         if (!silent) showModalMsg("ok", "Laatste voortgang opgehaald uit GitHub!");
         return true;
       } else if (localTime > remoteTime || syncCfg.pendingPush) {
         return pushToGist(silent);
       } else {
-        setSyncIndicator("synced", "Gesynchroniseerd");
+        setSyncIndicator("synced", "Sync aan");
         if (!silent) showModalMsg("ok", "Gekoppeld! Alles is up-to-date.");
         return true;
       }
@@ -1332,7 +1583,7 @@
     if (!navigator.onLine) {
       syncCfg.pendingPush = true;
       saveSyncCfg();
-      setSyncIndicator("local", "Offline (wacht)");
+      setSyncIndicator("local", "Offline");
       return Promise.resolve(false);
     }
     isSyncing = true;
@@ -1360,7 +1611,7 @@
       isSyncing = false;
       syncCfg.pendingPush = false;
       saveSyncCfg();
-      setSyncIndicator("synced", "Gesynchroniseerd");
+      setSyncIndicator("synced", "Sync aan");
       if (!silent) showModalMsg("ok", "Voortgang opgeslagen in GitHub!");
       return true;
     })
@@ -1399,20 +1650,18 @@
   }
 
   /* ---------- EVENT LISTENERS ---------- */
-  // Tabs
-  var tabBtns = document.querySelectorAll(".tab-btn");
-  tabBtns.forEach(function(btn) {
+  document.querySelectorAll(".tab-btn").forEach(function(btn) {
     btn.addEventListener("click", function() {
-      var target = btn.getAttribute("data-tab");
-      tabBtns.forEach(function(b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      document.querySelectorAll(".panel").forEach(function(p) { p.classList.remove("active"); });
-      var panel = document.getElementById("tab-" + target);
-      if (panel) panel.classList.add("active");
+      switchTab(btn.getAttribute("data-tab"));
     });
   });
 
-  // Phase filter
+  document.querySelectorAll("[data-jump]").forEach(function(el) {
+    el.addEventListener("click", function() {
+      switchTab(el.getAttribute("data-jump"));
+    });
+  });
+
   var filterBtns = document.querySelectorAll(".filter-btn");
   filterBtns.forEach(function(btn) {
     btn.addEventListener("click", function() {
@@ -1423,7 +1672,6 @@
     });
   });
 
-  // Morning check choices
   document.querySelectorAll(".radio-row").forEach(function(row) {
     var metric = row.getAttribute("data-metric");
     var btns = row.querySelectorAll(".choice-btn");
@@ -1450,7 +1698,6 @@
     showToast("Ochtendcheck opgeslagen (" + verdict.color + ")");
   });
 
-  // Add pack item
   document.getElementById("addPackForm").addEventListener("submit", function(e) {
     e.preventDefault();
     var inp = document.getElementById("newPackText");
@@ -1465,18 +1712,13 @@
     showToast("Item toegevoegd aan paklijst");
   });
 
-  // Print
   document.getElementById("printBtn").addEventListener("click", function() {
     window.print();
   });
 
-  // Sync modal open/close
   var syncModal = document.getElementById("syncModal");
-  document.getElementById("openSyncBtn").addEventListener("click", function() {
-    updateSyncModalUI();
-    document.getElementById("syncMsg").className = "sync-msg";
-    syncModal.classList.add("open");
-  });
+  document.getElementById("openSyncBtn").addEventListener("click", openSyncModal);
+  document.getElementById("footerSyncBtn").addEventListener("click", openSyncModal);
   document.getElementById("closeSyncBtn").addEventListener("click", function() {
     syncModal.classList.remove("open");
   });
@@ -1484,7 +1726,6 @@
     if (e.target === syncModal) syncModal.classList.remove("open");
   });
 
-  // Connect & Sync
   document.getElementById("connectSyncBtn").addEventListener("click", function() {
     var gId = extractGistId(document.getElementById("gistIdInput").value);
     var tok = normalizeToken(document.getElementById("gistTokenInput").value);
@@ -1509,7 +1750,7 @@
     syncCfg = { gistId: "", token: "", pendingPush: false };
     saveSyncCfg();
     updateSyncModalUI();
-    setSyncIndicator("local", "Alleen lokaal");
+    setSyncIndicator("local", "Lokaal");
     showModalMsg("info", "Ontkoppeld. Je voortgang blijft gewoon lokaal op dit apparaat staan.");
   });
 
@@ -1537,7 +1778,6 @@
     }
   });
 
-  // Manual JSON backup
   document.getElementById("exportJsonBtn").addEventListener("click", function() {
     var str = JSON.stringify(state);
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1570,7 +1810,6 @@
     }
   });
 
-  // Auto-refresh on tab focus & online restore
   document.addEventListener("visibilitychange", function() {
     if (!document.hidden && syncCfg.gistId && syncCfg.token) {
       pullFromGist(true);
@@ -1589,7 +1828,7 @@
   if (syncCfg.gistId && syncCfg.token) {
     pullFromGist(true);
   } else {
-    setSyncIndicator("local", "Alleen lokaal");
+    setSyncIndicator("local", "Lokaal");
   }
 })();
 </script>
