@@ -979,7 +979,7 @@
       <div id="dmtMap"></div>
 
       <div class="map-footer-bar">
-        <span>Tip: laad de offici&euml;le DMT GPX-file voor de exacte wandelpaden op de kaart.</span>
+        <span id="gpxStatusText">Schematische route &bull; Upload <code>dmt-route.gpx</code> op GitHub voor de exacte paden.</span>
         <label class="gpx-label" for="gpxFileInput">
           &#128205; Eigen GPX-bestand tonen
           <input type="file" id="gpxFileInput" accept=".gpx,application/gpx+xml" style="display:none;" />
@@ -1441,7 +1441,7 @@
 
   // Map variables
   var mapInstance = null;
-  var mapLayers = { summits: null, stays: null, stops: null, gpx: null };
+  var mapLayers = { summits: null, stays: null, stops: null, gpx: null, schematic: null };
   var layerActive = { summits: true, stays: true, stops: true };
 
   function defaultState() {
@@ -1568,11 +1568,11 @@
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
-      attribution: "&copy; OpenStreetMap"
+      attribution: '&copy; OpenStreetMap | Route: <a href="https://www.dmff.eu/dutch-mountain-trail/" target="_blank" rel="noopener">DMFF.eu</a>'
     }).addTo(mapInstance);
 
-    // Schematische routelijn
-    var routeLine = L.polyline(ROUTE_PATH, {
+    // Schematische routelijn (fallback totdat dmt-route.gpx geladen is)
+    mapLayers.schematic = L.polyline(ROUTE_PATH, {
       color: "#2d5a4b",
       weight: 4,
       opacity: 0.85,
@@ -1607,7 +1607,8 @@
     });
     if (layerActive.stops) mapLayers.stops.addTo(mapInstance);
 
-    mapInstance.fitBounds(routeLine.getBounds().pad(0.18));
+    mapInstance.fitBounds(mapLayers.schematic.getBounds().pad(0.18));
+    autoLoadOfficialGpx();
   }
 
   function renderStayCards() {
@@ -1634,29 +1635,90 @@
     });
   }
 
+  function renderGpxText(gpxText, sourceLabel) {
+    var xml = new DOMParser().parseFromString(gpxText, "application/xml");
+    var segments = [];
+    var totalPts = 0;
+
+    var trksegs = xml.querySelectorAll("trkseg");
+    if (trksegs.length) {
+      for (var s = 0; s < trksegs.length; s++) {
+        var pts = trksegs[s].querySelectorAll("trkpt");
+        var seg = [];
+        for (var i = 0; i < pts.length; i++) {
+          var lat = parseFloat(pts[i].getAttribute("lat"));
+          var lon = parseFloat(pts[i].getAttribute("lon"));
+          if (!isNaN(lat) && !isNaN(lon)) {
+            seg.push([lat, lon]);
+            totalPts++;
+          }
+        }
+        if (seg.length) segments.push(seg);
+      }
+    } else {
+      var rpts = xml.querySelectorAll("rtept, trkpt");
+      var single = [];
+      for (var j = 0; j < rpts.length; j++) {
+        var rlat = parseFloat(rpts[j].getAttribute("lat"));
+        var rlon = parseFloat(rpts[j].getAttribute("lon"));
+        if (!isNaN(rlat) && !isNaN(rlon)) {
+          single.push([rlat, rlon]);
+          totalPts++;
+        }
+      }
+      if (single.length) segments.push(single);
+    }
+
+    if (!segments.length) return 0;
+
+    if (mapLayers.schematic && mapInstance.hasLayer(mapLayers.schematic)) {
+      mapInstance.removeLayer(mapLayers.schematic);
+    }
+    if (mapLayers.gpx && mapInstance.hasLayer(mapLayers.gpx)) {
+      mapInstance.removeLayer(mapLayers.gpx);
+    }
+
+    var group = L.featureGroup();
+    segments.forEach(function(seg) {
+      L.polyline(seg, { color: "#2d5a4b", weight: 4, opacity: 0.92 }).addTo(group);
+    });
+    mapLayers.gpx = group.addTo(mapInstance);
+    mapInstance.fitBounds(group.getBounds().pad(0.08));
+
+    var statusEl = document.getElementById("gpxStatusText");
+    if (statusEl) {
+      statusEl.innerHTML = 'Offici&euml;le GPX actief (' + sourceLabel + ') &bull; Bron: <a href="https://www.dmff.eu/dutch-mountain-trail/" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;">DMFF.eu</a>';
+    }
+    return totalPts;
+  }
+
+  function autoLoadOfficialGpx() {
+    fetch("./dmt-route.gpx", { cache: "no-store" })
+      .then(function(res) {
+        if (!res.ok) throw new Error("Not found");
+        return res.text();
+      })
+      .then(function(text) {
+        var count = renderGpxText(text, "dmt-route.gpx");
+        if (!count) throw new Error("Empty GPX");
+      })
+      .catch(function() {
+        // Fallback: schematische stippellijn blijft gewoon staan
+      });
+  }
+
   function handleGpxUpload(file) {
     if (!file) return;
     var reader = new FileReader();
     reader.onload = function(e) {
       try {
-        var xml = new DOMParser().parseFromString(e.target.result, "application/xml");
-        var pts = xml.querySelectorAll("trkpt");
-        if (!pts.length) pts = xml.querySelectorAll("rtept");
-        var coords = [];
-        for (var i = 0; i < pts.length; i++) {
-          var lat = parseFloat(pts[i].getAttribute("lat"));
-          var lon = parseFloat(pts[i].getAttribute("lon"));
-          if (!isNaN(lat) && !isNaN(lon)) coords.push([lat, lon]);
-        }
-        if (!coords.length) {
+        if (!mapInstance) initOrRefreshMap();
+        var count = renderGpxText(e.target.result, file.name);
+        if (!count) {
           showToast("Geen routepunten gevonden in dit GPX-bestand.");
           return;
         }
-        if (!mapInstance) initOrRefreshMap();
-        if (mapLayers.gpx) mapInstance.removeLayer(mapLayers.gpx);
-        mapLayers.gpx = L.polyline(coords, { color: "#1d4ed8", weight: 4, opacity: 0.9 }).addTo(mapInstance);
-        mapInstance.fitBounds(mapLayers.gpx.getBounds().pad(0.08));
-        showToast("GPX geladen (" + coords.length + " punten)!");
+        showToast("GPX geladen (" + count + " punten)!");
       } catch (err) {
         showToast("GPX-bestand kon niet worden gelezen.");
       }
