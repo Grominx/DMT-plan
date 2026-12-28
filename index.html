@@ -425,12 +425,12 @@
     .elev-mini span { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
     .elev-mini strong { font-size: 1.05rem; color: var(--primary-dark); }
 
-    /* RUSTPLAATSEN & B&B KAARTJES */
+    /* RUSTPLAATSEN, CAMPINGS & B&B KAARTJES */
     .stay-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-top: 10px;
+      gap: 12px;
+      margin-top: 12px;
     }
     @media (max-width: 640px) {
       .stay-grid { grid-template-columns: 1fr; }
@@ -438,21 +438,96 @@
     .stay-item {
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .stay-item:hover { border-color: var(--primary); background: #edf3ef; }
+    .stay-item.is-shortlist {
+      border-color: #e4b572;
+      background: #fffcf6;
+    }
+    .stay-item.is-booked {
+      border-color: #84c5a0;
+      background: #f4fbf7;
+    }
     .stay-item-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
-    .stay-item strong { font-size: 0.92rem; color: var(--primary-dark); }
-    .stay-item p { font-size: 0.83rem; color: var(--muted); }
+    .stay-item-title { font-size: 0.94rem; font-weight: 700; color: var(--primary-dark); line-height: 1.3; }
+    .stay-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+    .dog-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      background: #eef4f0;
+      color: #2b5446;
+      border: 1px solid #d2e0d7;
+    }
+    .stay-item p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .stay-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(28, 40, 35, 0.08);
+    }
+    .stay-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .stay-btn:hover { border-color: var(--primary); color: var(--primary-dark); background: var(--primary-pale); }
+    .stay-btn.link-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .stay-btn.link-primary:hover { background: var(--primary-light); color: #fff; }
+    .stay-btn.status-shortlist {
+      background: var(--orange-bg);
+      border-color: #e6b877;
+      color: var(--orange);
+    }
+    .stay-btn.status-booked {
+      background: var(--green-bg);
+      border-color: #84c5a0;
+      color: var(--green);
+    }
+    .stay-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--surface-soft);
+      border-radius: 12px;
+    }
 
     .pill {
       display: inline-block;
@@ -968,11 +1043,14 @@
         <button type="button" class="layer-chip active" data-layer="summits">
           <span class="chip-dot" style="background:#b5352c;"></span> 7 Toppen
         </button>
-        <button type="button" class="layer-chip active" data-layer="stays">
-          <span class="chip-dot" style="background:#c57834;"></span> Rustplaatsen / Tent / B&amp;B
+        <button type="button" class="layer-chip active" data-layer="campings">
+          <span class="chip-dot" style="background:#15803d;"></span> Campings (Tent)
         </button>
-        <button type="button" class="layer-chip active" data-layer="stops">
-          <span class="chip-dot" style="background:#2d5a4b;"></span> Etappepunten &amp; Puth
+        <button type="button" class="layer-chip active" data-layer="bnbs">
+          <span class="chip-dot" style="background:#c57834;"></span> B&amp;B &amp; Hotels
+        </button>
+        <button type="button" class="layer-chip active" data-layer="rust">
+          <span class="chip-dot" style="background:#2b509c;"></span> Rust, Horeca &amp; Etappes
         </button>
       </div>
 
@@ -1068,8 +1146,15 @@
     </div>
 
     <div class="card">
-      <h2>Rustplaatsen, Campings &amp; B&amp;B-zones</h2>
-      <p class="muted">Tik op een locatie om er direct op de kaart naartoe te zoomen.</p>
+      <h2>Campings, Hondvriendelijke B&amp;B&rsquo;s &amp; Rustplaatsen</h2>
+      <p class="muted" style="margin-bottom:12px;">Geselecteerd op rust, ligging en hondenbeleid. Markeer favorieten als <strong>Shortlist</strong> of <strong>Geboekt</strong> (synchroniseert automatisch mee). Tip: meld de Border Collie bij hotels/B&amp;B&rsquo;s altijd vooraf.</p>
+      <div class="filter-bar" id="stayFilterBar" style="margin-bottom:8px;">
+        <button type="button" class="filter-btn active" data-stay-filter="all">Alles</button>
+        <button type="button" class="filter-btn" data-stay-filter="camping">Campings (Tent)</button>
+        <button type="button" class="filter-btn" data-stay-filter="bnb">B&amp;B &amp; Hotels</button>
+        <button type="button" class="filter-btn" data-stay-filter="rust">Rust &amp; Horeca</button>
+        <button type="button" class="filter-btn" data-stay-filter="saved">&#9733; Shortlist / Geboekt</button>
+      </div>
       <div class="stay-grid" id="stayCardsGrid"></div>
     </div>
   </section>
@@ -1417,32 +1502,256 @@
     { name: "7. D'n Observant", elev: "157 m", lat: 50.8170, lng: 5.6895, day: "Dag 7", tip: "De afsluiter op de Sint-Pietersberg met uitzicht over de ENCI-groeve." }
   ];
 
-  var STAYS_AND_REST = [
-    { name: "Puth (Thuisbasis)", tag: "Dag 1 t/m 4", badge: "rest", lat: 50.9555, lng: 5.8690, desc: "Eigen bed & volledige rustdag op Dag 4. Alle startpunten liggen op 15\u201330 min rijden." },
-    { name: "Epen / Slenaken / Teuven", tag: "Dag 5: Tentnacht", badge: "accent", lat: 50.7670, lng: 5.8750, desc: "Beste zone voor 1 nacht tent (rustige natuur-/boerencamping of Welcome to My Garden in de Voerstreek)." },
-    { name: "Mheer / Noorbeek / Eijsden", tag: "Dag 6: B&B / Hotel", badge: "accent", lat: 50.7795, lng: 5.7920, desc: "Hondvriendelijke B&B of klein hotel na de tentnacht. Boek met gratis annuleren voor maximale flexibiliteit." },
-    { name: "Gulpen (Centraal rustpunt)", tag: "Dag 3 & 5", badge: "default", lat: 50.8155, lng: 5.8905, desc: "Handig ophaal-/afzetpunt, supermarkt, bakker en fijne horeca halverwege de trail." },
-    { name: "Vaals (Horeca & pauze)", tag: "Dag 2 & 3", badge: "default", lat: 50.7705, lng: 6.0185, desc: "Goed bereikbaar met de auto, winkels en terrassen om bij te tanken." },
-    { name: "Voetveer Eijsden \u2013 Ternaaien", tag: "Check Dag 7", badge: "warn", lat: 50.7785, lng: 5.7040, desc: "Let op voorjaarsvaartijden en hoog water. Bij uitval kort omrijden via de brug." }
+  var PLACES = [
+    // CAMPINGS (TENT)
+    {
+      id: "camp_oaze",
+      cat: "camping",
+      name: "Camping Heuvelland-Oaze (Heijenrath / Slenaken)",
+      day: "Dag 5 (Tent)",
+      dog: "Hond welkom (aangelijnd)",
+      lat: 50.7745,
+      lng: 5.8750,
+      url: "https://heuvelland-oaze.nl/",
+      desc: "Adults-only en autovrije natuurcamping, dus gegarandeerd rustig voor herstel. Honden van harte welkom (tegen toeslag)."
+    },
+    {
+      id: "camp_helberg",
+      cat: "camping",
+      name: "Boerderijcamping Hoeve Helberg (Epen)",
+      day: "Dag 5 (Tent)",
+      dog: "Hond welkom",
+      lat: 50.7688,
+      lng: 5.9158,
+      url: "https://hoevehelberg.nl/",
+      desc: "Kleinschalige, rustige SVR-boerderijcamping pal bij de grens; fijne plek voor 1 nacht met de tent."
+    },
+    {
+      id: "camp_rozenhof",
+      cat: "camping",
+      name: "Camping de Rozenhof (Vijlen)",
+      day: "Dag 3 / 5 (Tent)",
+      dog: "Hondvriendelijk",
+      lat: 50.7852,
+      lng: 5.9565,
+      url: "https://www.campingrozenhof.nl/",
+      desc: "Fijne plek langs het bosrijke stuk tussen Vaals en Epen en expliciet ingesteld op kamperen met de hond."
+    },
+    {
+      id: "camp_bosrand",
+      cat: "camping",
+      name: "Camping De Bosrand (Sint Geertruid)",
+      day: "Dag 6 (Alternatief)",
+      dog: "Tot 2 honden welkom",
+      lat: 50.7938,
+      lng: 5.7742,
+      url: "https://campingdebosrand.nl/",
+      desc: "Rustige natuur- en terrassencamping dicht bij Mheer en Eijsden, zonder animatiegedruis (aangelijnd)."
+    },
+    {
+      id: "camp_gastmolen",
+      cat: "camping",
+      name: "Kampeerterrein Hoeve de Gastmolen (Vaals)",
+      day: "Dag 2 (Back-up)",
+      dog: "Hond welkom",
+      lat: 50.7782,
+      lng: 6.0085,
+      url: "https://gastmolen.nl/",
+      desc: "Handige back-up voor Dag 2 als ze eerder een nacht wil kamperen; honden het hele seizoen welkom."
+    },
+    {
+      id: "camp_wtmg",
+      cat: "camping",
+      name: "Welcome to My Garden (Voeren / Belgi\u00eb)",
+      day: "Dag 5 / 6 (Avontuur)",
+      dog: "Check filter per tuin",
+      lat: 50.7575,
+      lng: 5.8380,
+      url: "https://welcometomygarden.org/explore",
+      desc: "Gratis en kleinschalig kamperen in particuliere tuinen rond Teuven en Voeren. Filter vooraf even op honden."
+    },
+
+    // B&B & HOTELS
+    {
+      id: "bnb_plank",
+      cat: "bnb",
+      name: "Brasserie & Hotel De Plank (Noorbeek)",
+      day: "Dag 6 (Hotel)",
+      dog: "Hond welkom (\u20ac10/n)",
+      lat: 50.7662,
+      lng: 5.8295,
+      url: "https://deplanknoorbeek.nl/",
+      desc: "Gunstig tussen Teuven en Mheer en let expliciet op avondrust (bar sluit op tijd). Niet in budgetkamers, vooraf melden."
+    },
+    {
+      id: "bnb_loghis",
+      cat: "bnb",
+      name: "Vakantiewoningen@Lo-Ghis (Voeren)",
+      day: "Dag 6 (B&B)",
+      dog: "Speciale hondenkamers",
+      lat: 50.7555,
+      lng: 5.7645,
+      url: "https://lo-ghis.be/",
+      desc: "Persoonlijke, hondvriendelijke B&B met 2 speciale hondenkamers (K1/K2, op aanvraag); hond mag zelfs mee bij ontbijt."
+    },
+    {
+      id: "bnb_blanckthys",
+      cat: "bnb",
+      name: "Blanckthys Hotel Voeren (Voeren)",
+      day: "Dag 6 (Hotel)",
+      dog: "Op aanvraag (\u20ac7,50/n)",
+      lat: 50.7592,
+      lng: 5.7628,
+      url: "https://blanckthys.be/",
+      desc: "Praktisch gelegen langs de route met eigen restaurant. Honden op aanvraag welkom in de Chambre Champ\u00eatre."
+    },
+    {
+      id: "bnb_hei15",
+      cat: "bnb",
+      name: "Hei 15 (Sint Geertruid)",
+      day: "Dag 6 (B&B)",
+      dog: "Hond welkom (overleg)",
+      lat: 50.7905,
+      lng: 5.7685,
+      url: "https://hei15.nl/",
+      desc: "Stijlvolle, rustige boerderij-B&B vlak bij Mheer en Eijsden. Stem de Border Collie vooraf even af."
+    },
+    {
+      id: "bnb_mesch",
+      cat: "bnb",
+      name: "Huize Mesch (Eijsden)",
+      day: "Dag 6 (B&B)",
+      dog: "Hond op verzoek",
+      lat: 50.7682,
+      lng: 5.7295,
+      url: "https://huizemesch.nl/",
+      desc: "Kleinschalige, warme B&B met tuin; ideaal om Dag 7 kort en ontspannen te starten richting Eijsden en Maastricht."
+    },
+    {
+      id: "bnb_zevende",
+      cat: "bnb",
+      name: "Hotel De Zevende Heerlijkheid (Slenaken)",
+      day: "Dag 5 (Slecht-weer)",
+      dog: "Beperkte kamers (overleg)",
+      lat: 50.7695,
+      lng: 5.8620,
+      url: "https://zevendeheerlijkheid.nl/",
+      desc: "Gemoedelijk familiehotel als slecht-weer back-up voor de tentnacht op Dag 5; hond welkom in restaurant & op terras."
+    },
+    {
+      id: "bnb_zwitserland",
+      cat: "bnb",
+      name: "Hotel Klein Zwitserland (Slenaken)",
+      day: "Dag 5 (Wellness)",
+      dog: "In overleg (\u20ac30/d)",
+      lat: 50.7720,
+      lng: 5.8602,
+      url: "https://kleinzwitserland.com/",
+      desc: "Luxe back-up optie met wellness voor extra herstel op Dag 5. Hond na overleg toegestaan (niet in restaurant)."
+    },
+
+    // RUSTPLAATSEN & HORECA
+    {
+      id: "rust_puth",
+      cat: "rust",
+      name: "Puth (Thuisbasis & Vaste Rustdag)",
+      day: "Dag 1 t/m 4",
+      dog: "Eigen mand!",
+      lat: 50.9555,
+      lng: 5.8690,
+      url: "",
+      desc: "Slapen in eigen bed na Dag 1 t/m 3 en verplichte rustdag op Dag 4. Alle startpunten liggen op 15\u201330 min rijden."
+    },
+    {
+      id: "rust_hijgendhert",
+      cat: "rust",
+      name: "Boscaf\u00e9 't Hijgend Hert (Vijlen)",
+      day: "Dag 3 (Pauze)",
+      dog: "Welkom (binnen & buiten)",
+      lat: 50.7780,
+      lng: 5.9635,
+      url: "https://boscafe.nl/",
+      desc: "Iconische tussenstop in het Vijlenerbos; hond aangelijnd welkom met eigen water/kwispelbar."
+    },
+    {
+      id: "rust_gulpener",
+      cat: "rust",
+      name: "Gulpener BrouwLokaal (Gulpen)",
+      day: "Dag 3 / 5 (Pauze)",
+      dog: "Hond welkom",
+      lat: 50.8152,
+      lng: 5.8895,
+      url: "https://gulpenerbrouwlokaal.nl/",
+      desc: "Fijne pauze- en ophaalplek halverwege de trail (let op: maandag gesloten). Supermarkt en bakker vlakbij."
+    },
+    {
+      id: "rust_gerardushoeve",
+      cat: "rust",
+      name: "Restaurant Gerardushoeve (Epen)",
+      day: "Dag 5 (Pauze)",
+      dog: "Terras altijd, binnen <17u",
+      lat: 50.7765,
+      lng: 5.9012,
+      url: "https://gerardushoeve.nl/",
+      desc: "Ruim terras met wijds uitzicht over de Limburgse heuvels; fijne plek om op tijd energie bij te tanken."
+    },
+    {
+      id: "rust_moederdegans",
+      cat: "rust",
+      name: "Herberg Moeder de Gans (Teuven)",
+      day: "Dag 5 / 6 (Pauze)",
+      dog: "Hond welkom",
+      lat: 50.7508,
+      lng: 5.8758,
+      url: "https://moederdegans.com/",
+      desc: "D\u00e9 klassieke wandelaarsstop in Teuven op de grens van de Voerstreek."
+    },
+    {
+      id: "rust_aontbat",
+      cat: "rust",
+      name: "Eetcaf\u00e9 Aon 't Bat & Veerpont Cramignon (Eijsden)",
+      day: "Dag 7 (Pont-check)",
+      dog: "Hond welkom",
+      lat: 50.7775,
+      lng: 5.6988,
+      url: "https://aontbat.nl/",
+      url2: "https://veerponten.nl/veren/eijsden-lanaye/",
+      url2Label: "Vaartijden pont",
+      desc: "Pal naast het voetveer Eijsden\u2013Ternaaien (april meestal 10\u201318u, mei tot 20u). Check vaartijden bij hoog water!"
+    },
+    {
+      id: "rust_slavante",
+      cat: "rust",
+      name: "Buitengoed Slavante (Maastricht)",
+      day: "Dag 7 (Finish-pauze)",
+      dog: "Welkom (binnen & buiten)",
+      lat: 50.8185,
+      lng: 5.6948,
+      url: "https://slavante.nl/",
+      desc: "Prachtige laatste pauzeplek op de Sint-Pietersberg aan de rand van Maastricht (let op: di & wo gesloten)."
+    }
   ];
 
   var STAGE_STOPS = [
     { name: "Start: Station Eygelshoven", lat: 50.8920, lng: 6.0600, info: "Startpunt Dag 1 (ca. 20 min vanaf Puth)" },
     { name: "Bocholtz", lat: 50.8400, lng: 6.0080, info: "Eindpunt Dag 1 / Start Dag 2" },
+    { name: "Vaals", lat: 50.7705, lng: 6.0185, info: "Eindpunt Dag 2 / Start Dag 3 (horeca & winkels)" },
     { name: "Finish: Station Maastricht", lat: 50.8495, lng: 5.6910, info: "Eindpunt Dag 7 \u2014 101 km volbracht!" }
   ];
 
   var state = loadState();
   var syncCfg = loadSyncCfg();
   var currentPhase = "all";
+  var currentStayFilter = "all";
   var checkValues = { hr: 0, sleep: 0, energy: 0, mind: 0 };
   var syncTimer = null;
   var isSyncing = false;
 
   // Map variables
   var mapInstance = null;
-  var mapLayers = { summits: null, stays: null, stops: null, gpx: null, schematic: null };
-  var layerActive = { summits: true, stays: true, stops: true };
+  var mapLayers = { summits: null, campings: null, bnbs: null, rust: null, gpx: null, schematic: null };
+  var layerActive = { summits: true, campings: true, bnbs: true, rust: true };
+  var placeMarkers = {};
 
   function defaultState() {
     return {
@@ -1452,7 +1761,8 @@
       sessionsDone: {},
       packChecked: {},
       customPack: [],
-      checkLogs: []
+      checkLogs: [],
+      placeStatus: {}
     };
   }
 
@@ -1588,49 +1898,134 @@
     });
     if (layerActive.summits) mapLayers.summits.addTo(mapInstance);
 
-    // Layer 2: Rustplaatsen / Tent / B&B
-    mapLayers.stays = L.layerGroup();
-    STAYS_AND_REST.forEach(function(st) {
-      var col = st.badge === "rest" ? "#2b509c" : (st.badge === "warn" ? "#b5352c" : "#c57834");
-      L.marker([st.lat, st.lng], { icon: makeCircleIcon(col, 16) })
-        .bindPopup("<strong>" + st.name + "</strong><br/><span style='font-size:12px;color:#9a5518;font-weight:600;'>" + st.tag + "</span><br/><span style='font-size:12px;color:#5a6a63;'>" + st.desc + "</span>")
-        .addTo(mapLayers.stays);
-    });
-    if (layerActive.stays) mapLayers.stays.addTo(mapInstance);
+    // Layer 2, 3, 4: Campings, B&B's/Hotels, Rust & Horeca
+    mapLayers.campings = L.layerGroup();
+    mapLayers.bnbs = L.layerGroup();
+    mapLayers.rust = L.layerGroup();
+    placeMarkers = {};
 
-    // Layer 3: Etappepunten
-    mapLayers.stops = L.layerGroup();
-    STAGE_STOPS.forEach(function(pt) {
-      L.marker([pt.lat, pt.lng], { icon: makeCircleIcon("#2d5a4b", 15) })
-        .bindPopup("<strong>" + pt.name + "</strong><br/><span style='font-size:12px;color:#5a6a63;'>" + pt.info + "</span>")
-        .addTo(mapLayers.stops);
+    PLACES.forEach(function(p) {
+      var col = p.cat === "camping" ? "#15803d" : (p.cat === "bnb" ? "#c57834" : "#2b509c");
+      var targetLayer = p.cat === "camping" ? mapLayers.campings : (p.cat === "bnb" ? mapLayers.bnbs : mapLayers.rust);
+      var popupHtml =
+        "<strong>" + p.name + "</strong><br/>" +
+        "<span style='font-size:12px;color:" + col + ";font-weight:700;'>" + p.day + " &bull; " + p.dog + "</span><br/>" +
+        "<span style='font-size:12px;color:#5a6a63;'>" + p.desc + "</span>";
+      if (p.url) {
+        popupHtml += "<br/><a href='" + p.url + "' target='_blank' rel='noopener' style='display:inline-block;margin-top:5px;color:#2d5a4b;font-weight:700;font-size:12px;'>Website openen &rarr;</a>";
+      }
+      if (p.url2) {
+        popupHtml += " &nbsp;|&nbsp; <a href='" + p.url2 + "' target='_blank' rel='noopener' style='display:inline-block;margin-top:5px;color:#2b509c;font-weight:700;font-size:12px;'>" + (p.url2Label || "Info") + " &rarr;</a>";
+      }
+      var marker = L.marker([p.lat, p.lng], { icon: makeCircleIcon(col, 15) })
+        .bindPopup(popupHtml)
+        .addTo(targetLayer);
+      placeMarkers[p.id] = { marker: marker, layerKey: p.cat === "camping" ? "campings" : (p.cat === "bnb" ? "bnbs" : "rust") };
     });
-    if (layerActive.stops) mapLayers.stops.addTo(mapInstance);
+
+    // Etappepunten ook in de rust/etappe-laag
+    STAGE_STOPS.forEach(function(pt) {
+      L.marker([pt.lat, pt.lng], { icon: makeCircleIcon("#1f4035", 14) })
+        .bindPopup("<strong>" + pt.name + "</strong><br/><span style='font-size:12px;color:#5a6a63;'>" + pt.info + "</span>")
+        .addTo(mapLayers.rust);
+    });
+
+    if (layerActive.campings) mapLayers.campings.addTo(mapInstance);
+    if (layerActive.bnbs) mapLayers.bnbs.addTo(mapInstance);
+    if (layerActive.rust) mapLayers.rust.addTo(mapInstance);
 
     mapInstance.fitBounds(mapLayers.schematic.getBounds().pad(0.18));
     autoLoadOfficialGpx();
   }
 
+  function focusPlaceOnMap(place) {
+    if (!mapInstance) initOrRefreshMap();
+    if (!mapInstance) return;
+    var entry = placeMarkers[place.id];
+    if (entry && !layerActive[entry.layerKey]) {
+      layerActive[entry.layerKey] = true;
+      var chip = document.querySelector('.layer-chip[data-layer="' + entry.layerKey + '"]');
+      if (chip) chip.classList.add("active");
+      if (mapLayers[entry.layerKey]) mapLayers[entry.layerKey].addTo(mapInstance);
+    }
+    mapInstance.setView([place.lat, place.lng], 13, { animate: true });
+    if (entry && entry.marker) {
+      setTimeout(function() { entry.marker.openPopup(); }, 250);
+    }
+    document.getElementById("dmtMap").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
   function renderStayCards() {
     var grid = document.getElementById("stayCardsGrid");
     grid.innerHTML = "";
-    STAYS_AND_REST.forEach(function(st) {
+    state.placeStatus = state.placeStatus || {};
+
+    var filtered = PLACES.filter(function(p) {
+      if (currentStayFilter === "all") return true;
+      if (currentStayFilter === "saved") return !!state.placeStatus[p.id];
+      return p.cat === currentStayFilter;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="stay-empty">Nog geen locaties op je shortlist of als geboekt gemarkeerd. Tik op <strong>&#9734; Bewaar</strong> bij een camping of B&amp;B om je keuzes bij te houden.</div>';
+      return;
+    }
+
+    filtered.forEach(function(p) {
+      var stVal = state.placeStatus[p.id] || "";
       var item = document.createElement("div");
-      item.className = "stay-item";
-      var pillCls = st.badge === "accent" ? "pill accent" : (st.badge === "rest" ? "pill rest" : (st.badge === "warn" ? "pill warn" : "pill"));
+      item.className = "stay-item" + (stVal === "shortlist" ? " is-shortlist" : (stVal === "booked" ? " is-booked" : ""));
+
+      var catLabel = p.cat === "camping" ? "Camping" : (p.cat === "bnb" ? "B&amp;B / Hotel" : "Rust &amp; Horeca");
+      var catPillCls = p.cat === "camping" ? "pill" : (p.cat === "bnb" ? "pill accent" : "pill rest");
+
+      var statusBtnText = stVal === "shortlist" ? "&#9733; Shortlist" : (stVal === "booked" ? "&#10003; Geboekt" : "&#9734; Bewaar");
+      var statusBtnCls = stVal === "shortlist" ? "stay-btn status-shortlist" : (stVal === "booked" ? "stay-btn status-booked" : "stay-btn");
+
+      var linksHtml = "";
+      if (p.url) {
+        linksHtml += '<a class="stay-btn link-primary" href="' + p.url + '" target="_blank" rel="noopener">Website &#8599;</a>';
+      }
+      if (p.url2) {
+        linksHtml += '<a class="stay-btn" href="' + p.url2 + '" target="_blank" rel="noopener">' + (p.url2Label || "Extra info") + ' &#8599;</a>';
+      }
+
       item.innerHTML =
-        '<div class="stay-item-top">' +
-          '<strong>' + st.name + '</strong>' +
-          '<span class="' + pillCls + '">' + st.tag + '</span>' +
+        '<div>' +
+          '<div class="stay-item-top">' +
+            '<div class="stay-item-title">' + p.name + '</div>' +
+            '<span class="' + catPillCls + '">' + catLabel + '</span>' +
+          '</div>' +
+          '<div class="stay-badges">' +
+            '<span class="pill" style="background:#eef2f0;color:#3d4f47;">' + p.day + '</span>' +
+            '<span class="dog-pill">&#128062; ' + p.dog + '</span>' +
+          '</div>' +
+          '<p>' + p.desc + '</p>' +
         '</div>' +
-        '<p>' + st.desc + '</p>';
-      item.addEventListener("click", function() {
-        if (!mapInstance) initOrRefreshMap();
-        if (mapInstance) {
-          mapInstance.setView([st.lat, st.lng], 13, { animate: true });
-          document.getElementById("dmtMap").scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        '<div class="stay-actions">' +
+          '<button type="button" class="' + statusBtnCls + ' js-status-btn" title="Klik om te wisselen: Bewaar -> Shortlist -> Geboekt">' + statusBtnText + '</button>' +
+          '<button type="button" class="stay-btn js-map-btn">Toon op kaart</button>' +
+          linksHtml +
+        '</div>';
+
+      var statusBtn = item.querySelector(".js-status-btn");
+      statusBtn.addEventListener("click", function() {
+        var cur = state.placeStatus[p.id] || "";
+        var next = cur === "" ? "shortlist" : (cur === "shortlist" ? "booked" : "");
+        if (next) state.placeStatus[p.id] = next;
+        else delete state.placeStatus[p.id];
+        renderStayCards();
+        saveState(true);
+        if (next === "shortlist") showToast(p.name.split(" (")[0] + " op shortlist gezet");
+        else if (next === "booked") showToast(p.name.split(" (")[0] + " gemarkeerd als geboekt!");
+        else showToast("Markering verwijderd");
       });
+
+      var mapBtn = item.querySelector(".js-map-btn");
+      mapBtn.addEventListener("click", function() {
+        focusPlaceOnMap(p);
+      });
+
       grid.appendChild(item);
     });
   }
@@ -2164,7 +2559,18 @@
     }
   });
 
-  var filterBtns = document.querySelectorAll(".filter-btn");
+  // Stay / Places filter buttons
+  var stayFilterBtns = document.querySelectorAll("#stayFilterBar .filter-btn");
+  stayFilterBtns.forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      currentStayFilter = btn.getAttribute("data-stay-filter");
+      stayFilterBtns.forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderStayCards();
+    });
+  });
+
+  var filterBtns = document.querySelectorAll("#phaseFilter .filter-btn");
   filterBtns.forEach(function(btn) {
     btn.addEventListener("click", function() {
       currentPhase = btn.getAttribute("data-phase");
